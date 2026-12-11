@@ -8,15 +8,14 @@ I'm taking it as preparation for MITx 6.86x (Machine Learning with Python) and l
 
 | Folder / file | What it holds |
 |---|---|
-| [`notes/`](notes/) | One Markdown file per lecture, in my own words: the two or three ideas I'd explain to someone else. |
-| [`exercises/`](exercises/) | A Jupyter notebook per week of worked solutions, each with a short NumPy simulation that checks an answer. |
+| [`notes/`](notes/) | My thoughts as Markdown files, organized however suits the idea. |
+| [`exercises/`](exercises/) | Jupyter notebooks where I explore ideas and practice applying them. |
 | [`projects/`](projects/) | Small standalone projects that apply the material. Each project's README opens with the finding. |
 | [`data/`](data/) | Public or synthetic data only, fetched by a download script. Raw data files are never committed. |
-| [`reflections.md`](reflections.md) | A dated line or two each week on what clicked, what didn't, and how I used and checked Claude. |
 
 ## Progress
 
-In the order I'm studying them. Checked when the notes, recitation problems and problem set are done.
+In the order I'm studying them. Checked when I'm done with a lecture.
 
 **Unit I: Probability models and axioms**
 - [ ] L1 Probability models and axioms
@@ -66,4 +65,4 @@ jupyter lab
 
 - No client or work data of any kind. Data here is public or synthetic.
 - No copies of MIT's problem sets or solution PDFs. OCW material is licensed CC BY-NC-SA; I link to the course and cite problems by number instead of pasting them.
-- Notes and solutions are my own work. Where I used Claude to check reasoning or code, `reflections.md` says how.
+- Notes and notebooks are my own work. Where Claude helped check reasoning or code, the note or notebook says so.

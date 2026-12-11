@@ -1,15 +1,8 @@
 # Exercises
 
-One Jupyter notebook per week of study, named by week number:
+Jupyter notebooks where I explore ideas and practice applying them: working problems, trying out a concept with code, or simulating something with NumPy to see whether my answer holds up.
 
-```
-week-01.ipynb
-week-02.ipynb
-```
+No fixed schedule or format. Name each notebook for what it explores, such as `bayes-simulation.ipynb` or `clt-by-sampling.ipynb`.
 
-Each notebook holds:
-
-- My own worked solutions to that week's recitation problems and problem set, cited by number (for example, "Problem Set 1, Problem 3"). The problem text stays on OCW.
-- At least one short NumPy simulation that checks an answer, such as estimating a conditional probability by sampling or watching the central limit theorem take shape.
-
-Clear large outputs before committing so diffs stay readable.
+- Cite course problems by number (for example, "Problem Set 1, Problem 3"); the problem text stays on OCW.
+- Clear large outputs before committing so diffs stay readable.
