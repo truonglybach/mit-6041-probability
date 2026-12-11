@@ -1,0 +1,33 @@
+# Data: never commit raw data files
+data/*
+!data/README.md
+!data/download_data.py
+*.csv
+*.tsv
+*.parquet
+*.xlsx
+*.xls
+*.zip
+*.gz
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+.jupyter/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Course PDFs (link to OCW instead of committing copies)
+*.pdf
