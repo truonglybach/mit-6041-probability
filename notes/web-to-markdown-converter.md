@@ -88,10 +88,12 @@ a person (or a model) to look at it, and then only at the blocks the report name
 
 ## Usage
 
+In the repo's AIstudies venv (cloud sessions install and activate it automatically):
+
 ```bash
-uv pip install --python ~/AIstudies -e "tools/html2md[test]"   # cloud sessions do this in setup
-~/AIstudies/bin/python -m html2md URL [URL ...]                 # writes data/web/<slug>/
-cd tools/html2md && ~/AIstudies/bin/python -m pytest -q         # tests
+uv pip install -e "tools/html2md[test]"  # only if it isn't installed yet
+python -m html2md URL [URL ...]          # writes data/web/<slug>/
+cd tools/html2md && python -m pytest -q  # tests
 ```
 
 Ask Claude to "save this page as markdown" and the skill runs the converter,

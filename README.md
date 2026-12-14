@@ -55,12 +55,16 @@ In the order I'm studying them. Checked when I'm done with a lecture.
 
 ## Running the notebooks
 
+This repo uses one virtual environment, **AIstudies** (`~/AIstudies`), built with [uv](https://docs.astral.sh/uv/):
+
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+uv venv ~/AIstudies                     # once
+source ~/AIstudies/bin/activate
+uv pip install -r requirements.txt -e "tools/html2md[test]"
 jupyter lab
 ```
+
+Cloud sessions build and activate it automatically.
 
 ## Ground rules
 

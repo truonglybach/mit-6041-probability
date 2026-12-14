@@ -5,7 +5,7 @@ wrong. Every step is a fixed rule: there are no LLM calls, and the same page
 always gives the same output.
 
 ```bash
-uv venv && source .venv/bin/activate   # or activate any existing venv
+source ~/AIstudies/bin/activate        # this repo's venv (see CLAUDE.md)
 uv pip install -e tools/html2md
 python -m html2md https://example.org/page          # -> data/web/<slug>/
 python -m html2md saved.html --base-url https://example.org/page --stdout
