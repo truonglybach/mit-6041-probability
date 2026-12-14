@@ -34,6 +34,7 @@ Defender for Office 365, then US financial services.
 | Tier 4C, Intune "Secure devices and data" (the rest of the section after the 28 Compliance and Conditional Access pages done in Tier 4A): endpoint security policies and settings references, security baselines, Defender for Endpoint integration, mobile threat defense partners, Microsoft Tunnel, LAPS, Endpoint Privilege Management, certificates and Cloud PKI | 145 |
 | Microsoft for Healthcare (`/industry/healthcare/`): Dynamics 365 and Power Platform solutions, Fabric healthcare data solutions, Teams integration, compliance and security overviews, reference architectures | 123 |
 | Security operations: Defender XDR (351 new; 6 of its 357 TOC pages were already converted) and Defender for Office 365 (194); one XDR URL redirected to a page already in the batch | 544 |
+| US financial services: regulatory offerings (7: 23 NYCRR Part 500, FFIEC, GLBA, SEC 17a-4/18a-6/FINRA 4511/CFTC 1.31 on one page, SOX, PCI DSS, KY3P) and Microsoft for Financial Services (`/industry/financial-services/`, 30: cloud platform, compliance, guidance, reference architectures) | 37 |
 
 ## Tier 1: Compliance and privacy itself
 
@@ -96,6 +97,8 @@ Microsoft Compliance site (`/compliance/`):
 
 - **Microsoft for Healthcare** (`/industry/healthcare/`, 123): Dynamics/Power Platform
   solutions, Fabric healthcare data, Teams integration, reference architectures
+- **Microsoft for Financial Services** (`/industry/financial-services/`, 30): cloud platform,
+  compliance program and control areas, reference architectures (SWIFT, Murex, batch)
 
 ## Security operations (added 2026-12-14)
 
