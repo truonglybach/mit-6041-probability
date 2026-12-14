@@ -74,6 +74,33 @@ def _classes_and_id(el: Tag) -> list[str]:
     return words
 
 
+HEADINGS = ("h1", "h2", "h3", "h4", "h5", "h6")
+
+
+def _is_junk(el: Tag) -> bool:
+    """Furniture by class or id word.
+
+    A heading is never furniture: its id is an anchor made from its own text, so a
+    heading such as "Related content" or "Feedback for alerts" has id="related-content"
+    or id="feedback-for-alerts". For the same reason a section whose id is made from
+    its own heading isn't furniture (pandoc writes <section id="related-work"><h2>
+    Related work</h2>...), while <section id="site-feedback"><h2>Feedback</h2> is.
+    """
+    if el.name in HEADINGS:
+        return False
+    if any(JUNK_WORD.match(c) for c in el.get("class") or []):
+        return True
+    eid = el.get("id")
+    if not (eid and JUNK_WORD.match(eid)):
+        return False
+    head = el.find(HEADINGS)
+    return head is None or _slug(head.get_text(" ", strip=True)) != _slug(eid)
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
 def in_math(el: Tag) -> bool:
     for node in [el, *el.parents]:
         if not isinstance(node, Tag):
@@ -220,7 +247,7 @@ def _local_clean(main: Tag) -> None:
         if el.get("aria-hidden") == "true" or HIDDEN_STYLE.search(str(el.get("style", ""))):
             el.decompose()
             continue
-        if any(JUNK_WORD.match(w) for w in _classes_and_id(el)) and not _is_footnotes(el):
+        if _is_junk(el) and not _is_footnotes(el):
             el.decompose()
 
     for el in main.find_all("svg"):

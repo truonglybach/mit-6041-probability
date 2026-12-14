@@ -296,6 +296,21 @@ def test_feedback_widgets_and_empty_menus_removed():
     assert "Hidden detail." in md  # a details block with real content stays
 
 
+def test_headings_named_like_furniture_are_kept():
+    # Heading ids are anchors made from the heading text, so they can look like furniture words.
+    body = "words " * 90
+    html = page(f"<h1>Title</h1><p>{body}</p>"
+                '<h3 id="feedback-for-alerts-triaged">Feedback for alerts triaged</h3><p>Give feedback.</p>'
+                '<h2 id="related-content">Related content</h2><ul><li><a href="https://x.org/a">A</a></li></ul>'
+                '<section id="sharing"><h2>Sharing</h2><p>Share a file.</p></section>'
+                '<section id="site-feedback"><h2>Feedback</h2><p>Was this page helpful?</p></section>')
+    md = convert_html(html).markdown
+    for kept in ("### Feedback for alerts triaged", "## Related content", "[A](https://x.org/a)",
+                 "## Sharing", "Share a file."):
+        assert kept in md
+    assert "helpful" not in md
+
+
 def test_line_breaks_in_cells_keep_markdown_table():
     r = convert_html(page("<table><tr><th>Role</th><th>Groups</th></tr>"
                           "<tr><td>Admin</td><td>One<br><br>Two</td></tr>"

@@ -72,14 +72,22 @@ a person (or a model) to look at it, and then only at the blocks the report name
 - **Comparing against an independent conversion is a good audit.** On two pages
   of the Purview docs, the text matched Microsoft's own markdown export word for
   word, and ours kept a "See also" section that theirs dropped.
+- **The built-in checks can't see what cleanup removed.** A final audit of all
+  140 pages compared the markdown with the full source HTML using pandoc on both
+  sides, an independent route. It found that headings whose anchor ids looked
+  like furniture words (`id="related-content"`, `id="feedback-for-alerts-triaged"`)
+  were deleted: 22 headings on 16 pages. Headings are now never removed by
+  class or id. The same audit confirmed every code block, table and image made it
+  through.
 
 ## Test runs
 
 | Source | Pages | Result |
 |---|---|---|
-| Synthetic pages with MathJax 2/3, KaTeX and MathML markup | test suite | 42 tests pass |
+| Synthetic pages with MathJax 2/3, KaTeX and MathML markup | test suite | 47 tests pass |
 | Microsoft Purview docs: "Learn about", "What's new", "Get started" | 19 | 18 pass, 1 warning (a broken link in the source) |
 | Microsoft Purview docs: "Shared capabilities", "AI", "DSPM" | 121 | 120 pass, 1 warning (a broken link in the source), after fixing hidden tabs and `<placeholder>` text |
+| Final audit of all 140 Purview pages (converter 0.1.1) | 140 | 22 lost headings on 16 pages found and restored; code blocks 53/53, tables 145/145, images 357/357 |
 | MIT OCW 6.041SC | not yet | blocked by the cloud environment's network settings |
 
 ## Where things live
