@@ -101,6 +101,7 @@ a person (or a model) to look at it, and then only at the blocks the report name
 | Microsoft Compliance site: US healthcare offerings + service assurance (converter 0.1.3) | 80 | 80 pass, no warnings; text the QA check reported missing is in tables (audit-report cells split by `<br>`), verified by hand |
 | Tier 2, AI governance: Microsoft 365 Copilot hub + Microsoft Agent 365 (converter 0.1.4) | 277 | 274 pass, 3 warnings (`&amp;` double-escaped in Microsoft's source; `≤`/`≠` in ordinary prose); 2 false heading-check flags fixed: headings made only of inline code, and headings inside list items on hub pages |
 | Tier 3: Exchange, SharePoint/OneDrive, Teams, Microsoft 365 Data Residency, Fabric governance, Power Platform security (converter 0.1.4) | 374 | 371 pass, 3 warnings, all in Microsoft's pages: a double-escaped `&quot;` in alt text (Fabric), a genuinely short stub page (Power Platform licenses), and `×`/`÷` in a prose formula (Power Platform); no converter changes needed |
+| Tier 4A: Entra ID Governance, Entra Conditional Access, Intune compliance and Conditional Access (converter 0.1.4) | 301 | 300 pass, 1 warning: an `ms-settings:` Windows deep link that is in Microsoft's page; QA drift 0, and the text QA flagged was checked by hand and is present (only split across table cells or tabs); no converter changes needed |
 | MIT OCW 6.041SC | not yet | blocked by the cloud environment's network settings |
 
 ## Where things live

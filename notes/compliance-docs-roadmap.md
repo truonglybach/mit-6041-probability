@@ -26,6 +26,7 @@ that industry.
 | US healthcare batch 1: HIPAA/HITECH, HITRUST, FDA 21 CFR Part 11, GxP, NIST CSF, SOC 2, ISO 27001, offerings overview, and all of service assurance (72) | 80 |
 | Tier 2, AI governance: Microsoft 365 Copilot hub (135), Microsoft Agent 365 (126), and 16 pages in other doc sets that its table of contents links to (Foundry, Defender XDR, Entra, Microsoft 365 admin, Purview, service descriptions); code samples and SDK references left out | 277 |
 | Tier 3, where Purview policies are enforced: Exchange Online security and compliance + mail flow rules (39), SharePoint/OneDrive compliance, sharing, access control, Advanced Management and version history (89), Teams security, compliance and privacy (39) + healthcare and US government guidance (9), Microsoft 365 Data Residency (42), Fabric governance (55), Power Platform security (101); Teams education, retail, frontline and nonprofit pages left out | 374 |
+| Tier 4A, identity and device access controls: Entra ID Governance (190, including a few linked pages on app provisioning, MFA and agent identities), Entra Conditional Access (83), Intune compliance and Conditional Access (28) | 301 |
 
 ## Tier 1: Compliance and privacy itself
 
