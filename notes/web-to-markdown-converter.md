@@ -96,6 +96,7 @@ a person (or a model) to look at it, and then only at the blocks the report name
 | Final audit of all 140 Purview pages (converter 0.1.1) | 140 | 22 lost headings on 16 pages found and restored; code blocks 53/53, tables 145/145, images 357/357 |
 | Microsoft Purview docs: "Data governance solutions" (converter 0.1.2) | 305 | 298 pass, 7 warnings (all faults in Microsoft's pages, or genuinely short pages); 1 false flag fixed: tables inside callouts weren't counted |
 | Microsoft Purview docs: "Data security solutions" (converter 0.1.3) | 623 | 615 pass, 8 warnings (symbols outside math, links that are broken in the source, and links the link check miscounted, all verified present by hand); 1 real bug fixed: a backslash before `\|` in a table cell split the row |
+| Microsoft Purview docs: "Data compliance solutions" (converter 0.1.3) | 298 | 298 pass, no warnings; 2 pages hit a dropped connection and passed on retry; no converter changes needed |
 | MIT OCW 6.041SC | not yet | blocked by the cloud environment's network settings |
 
 ## Where things live
