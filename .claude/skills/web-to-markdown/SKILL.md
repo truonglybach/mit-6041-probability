@@ -11,9 +11,13 @@ fails and the fixes below don't help.
 
 ## Run it
 
+In cloud sessions the environment's setup script installs the converter into
+the `~/AIstudies` venv. If `~/AIstudies/bin/python -c "import html2md"` fails,
+install it with uv (it needs the venv named; it won't install outside one):
+
 ```bash
-pip install -e tools/html2md        # once per environment
-python -m html2md URL [URL ...]     # writes data/web/<slug>/{source.html,page.md,report.json}
+uv pip install --python ~/AIstudies -e tools/html2md
+~/AIstudies/bin/python -m html2md URL [URL ...]   # writes data/web/<slug>/{source.html,page.md,report.json}
 ```
 
 For a page already saved to disk: `python -m html2md page.html --base-url URL`.

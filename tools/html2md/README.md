@@ -5,7 +5,8 @@ wrong. Every step is a fixed rule: there are no LLM calls, and the same page
 always gives the same output.
 
 ```bash
-pip install -e tools/html2md
+uv venv && source .venv/bin/activate   # or activate any existing venv
+uv pip install -e tools/html2md
 python -m html2md https://example.org/page          # -> data/web/<slug>/
 python -m html2md saved.html --base-url https://example.org/page --stdout
 ```
@@ -69,6 +70,7 @@ single-dollar math). The CLI flags `--main-selector`, `--remove` and
 ## Tests
 
 ```bash
+uv pip install -e "tools/html2md[test]"
 cd tools/html2md && python -m pytest -q
 ```
 
