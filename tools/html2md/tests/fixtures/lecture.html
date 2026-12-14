@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lecture 2: Conditioning and Bayes' Rule | Sample Course</title>
+<style>.x{color:red}</style>
+<script src="/js/analytics.js"></script>
+<script>window.dataLayer = [];</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><nav><a href="/">Home</a> <a href="/courses">Courses</a></nav></header>
+<div id="cookie-banner">We use cookies. <button>Accept</button></div>
+<main id="main">
+  <article>
+    <header><h1>Conditioning and Bayes' rule</h1><nav class="breadcrumbs"><a href="/">Home</a> / Lecture 2</nav></header>
+
+    <p>The conditional probability of
+      <span class="MathJax_Preview"></span><span class="MathJax" id="MathJax-Element-1-Frame"><nobr><span class="math"><span class="mi">A</span></span></nobr></span><script type="math/tex" id="MathJax-Element-1">A</script>
+      given <span class="MathJax_Preview"></span><span class="MathJax"><span class="mi">B</span></span><script type="math/tex">B</script> is defined when the denominator is positive:</p>
+    <div class="MathJax_Display"><span class="MathJax"><span>P(A∣B)=P(A∩B)P(B)</span></span></div><script type="math/tex; mode=display">P(A \mid B) = \frac{P(A \cap B)}{P(B)}</script>
+
+    <h2>Multiplication rule</h2>
+    <p>Chaining conditionals gives
+      <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo></mrow><annotation encoding="application/x-tex">P(A \cap B) = P(B)\,P(A \mid B)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base">P(A∩B)=P(B)P(A∣B)</span></span></span>
+      for any two events.<sup class="footnote-ref"><a href="#fn1" id="fnref1">1</a></sup></p>
+
+    <span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P\left(\bigcap_{i=1}^{n} A_i\right) = \prod_{i=1}^{n} P\left(A_i \,\middle|\, \bigcap_{j&lt;i} A_j\right)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true">junk</span></span></span>
+
+    <h2>Total probability theorem</h2>
+    <p>If <math><mrow><msub><mi>A</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>A</mi><mi>n</mi></msub></mrow></math> partition the sample space, then for any event \(B\),</p>
+    <p>\[ P(B) = \sum_{i=1}^{n} P(A_i)\, P(B \mid A_i). \]</p>
+
+    <h3>Worked example: a radar</h3>
+    <table>
+      <caption>Joint probabilities</caption>
+      <thead><tr><th>Event</th><th>Probability</th></tr></thead>
+      <tbody>
+        <tr><td>Airplane present | detected</td><td>0.0475</td></tr>
+        <tr><td>No airplane, false alarm</td><td>0.0950</td></tr>
+      </tbody>
+    </table>
+
+    <table class="grid">
+      <tr><th rowspan="2">Hypothesis</th><th colspan="2">Observation</th></tr>
+      <tr><th>Alarm</th><th>No alarm</th></tr>
+      <tr><td>Present</td><td>0.99</td><td>0.01</td></tr>
+      <tr><td>Absent</td><td>0.10</td><td>0.90</td></tr>
+    </table>
+
+    <table role="presentation"><tr><td><p>This layout table only wraps a paragraph of text.</p></td></tr></table>
+
+    <h3>Simulation</h3>
+    <pre class="highlight"><code class="language-python"><span class="k">import</span> random
+<span class="n">hits</span> = sum(random.random() &lt; 0.05 for _ in range(10_000))
+print(hits / 10_000)</code></pre>
+
+    <figure>
+      <img src="/images/tree.png" alt="Sequential tree diagram">
+      <figcaption>Figure 1. The radar example as a tree.</figcaption>
+    </figure>
+
+    <dl><dt>Prior</dt><dd>Belief before the observation.</dd><dt>Posterior</dt><dd>Belief after it.</dd></dl>
+
+    <p>Read the <a href="../lecture-1/">previous lecture</a> or watch the
+      <abbr title="Massachusetts Institute of Technology">MIT</abbr> video:</p>
+    <iframe src="https://www.youtube.com/embed/abc123" title="Lecture 2 video"></iframe>
+    <p>Water is H<sub>2</sub>O and 2<sup>10</sup> = 1024.</p>
+
+    <section class="footnotes" role="doc-endnotes">
+      <hr>
+      <ol><li id="fn1"><p>This holds even when <script type="math/tex">P(B)=0</script> if both sides are read as zero. <a href="#fnref1" class="footnote-back">↩</a></p></li></ol>
+    </section>
+  </article>
+  <aside class="related"><h4>Related</h4><a href="/l3">Lecture 3</a></aside>
+</main>
+<footer class="site-footer"><p>© Sample University. <a href="/privacy">Privacy</a></p></footer>
+</body>
+</html>

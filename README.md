@@ -12,6 +12,7 @@ I'm taking it as preparation for MITx 6.86x (Machine Learning with Python) and l
 | [`exercises/`](exercises/) | Jupyter notebooks where I explore ideas and practice applying them. |
 | [`projects/`](projects/) | Small standalone projects that apply the material. Each project's README opens with the finding. |
 | [`data/`](data/) | Public or synthetic data only, fetched by a download script. Raw data files are never committed. |
+| [`tools/html2md/`](tools/html2md/) | Converts web pages (such as course pages) to markdown with math, code and tables intact, with no LLM calls. Output goes to `data/web/`, which stays local. |
 
 ## Progress
 
