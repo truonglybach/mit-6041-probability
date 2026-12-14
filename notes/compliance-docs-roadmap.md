@@ -1,0 +1,92 @@
+# Compliance docs roadmap (Microsoft Learn → markdown)
+
+Which Microsoft Learn doc sets to convert next for the compliance knowledge base, after
+Microsoft Purview. Converted pages go to Google Drive, never into git (see `README.md`),
+using the converter in `tools/html2md` (see `web-to-markdown-converter.md`).
+
+Source: the product list at <https://learn.microsoft.com/en-us/docs/>. Page counts are
+entries in each doc set's table of contents, measured 2026-12-14. Some entries point into
+other doc sets, so skip pages already converted when running one.
+
+## Priorities
+
+1. **US healthcare** first.
+2. **US financial services** second.
+3. US only for now; other regions (EU, ANZ, etc.) later.
+
+Within each focus, work through the tiers in order and take the subsections that matter to
+that industry.
+
+## Done
+
+| Doc set | Pages |
+|---|---|
+| Microsoft Purview: every section of its table of contents | 1,366 |
+| Purview troubleshooting (`/troubleshoot/microsoft-365/purview/`) | 57 |
+
+## Tier 1: Compliance and privacy itself
+
+Microsoft Compliance site (`/compliance/`):
+
+- **Regulatory offerings** (`/compliance/regulatory/`, 68 pages) + **GDPR** (31)
+  - Healthcare & life sciences (US-relevant): HIPAA/HITECH, HITRUST, FDA CFR Title 21 Part 11, GxP
+    (not US: ASIP HDS France, NEN-7510 Netherlands)
+  - Financial services (US): 23 NYCRR Part 500, FFIEC, GLBA, SEC 17a-4 / SEC 18a-6 / FINRA 4511 /
+    CFTC 1.31, SOX; plus PCI DSS (global) and KY3P (vendor risk)
+  - US Government (12): CJIS, DFARS, DoD IL2, DoD IL5, EAR, FedRAMP, FIPS 140-2, IRS 1075, ITAR,
+    NIST 800-171, NIST CSF, Section 508 VPATs
+  - Global (13): CIS Benchmark, CSA-STAR, CyberGRX, ISO 22301/27001/27017/27018/27701/42001,
+    SOC 1/2/3, WCAG
+  - Education: FERPA (US)
+  - Regional (Americas, Asia Pacific, EMEA): out of scope for now
+  - GDPR: overview, action plan, accountability checklists, data subject requests, breach
+    notification, DPIAs (EU; later)
+- **Service assurance / Service Trust** (`/compliance/assurance/`, 72 pages): architecture, AI,
+  audit logging, datacenter security, encryption and keys, governance/risk/compliance, identity
+  and access, network security, personnel, privacy and data management, resiliency and
+  continuity, security development and operations, incident management, supplier management,
+  threat and vulnerability management
+- **US government** (`/compliance/us-government/`, 3): JWCC, CMMC, federal contract vehicles
+- **DORA** (`/compliance/dora/`, 3): EU financial services (later)
+- **Australia / New Zealand** (`/compliance/anz/`, 57): PSPF Purview guide, ACSC Essential Eight,
+  ASD blueprints (later)
+- **Microsoft Priva** (11) + the "Privacy in Purview" page (1)
+
+## Tier 2: AI governance
+
+- **Microsoft 365 Copilot hub** (`/copilot/`, 135): Plan, Implement, Adopt, Manage (72),
+  Improve; security, privacy and Responsible AI pages
+- **Microsoft Agent 365** (`/microsoft-agent-365/`, 172 entries, ~126 its own): discover and
+  monitor agents, manage agents/tools/identity, security and risks, data protection and
+  compliance, extend agents
+
+## Tier 3: Where Purview policies are enforced (compliance subsections only)
+
+- **Exchange Online**: Security and compliance (messaging records management, journaling,
+  S/MIME, MTA-STS, DANE; 20) + Mail flow rules (19)
+- **SharePoint / OneDrive**: Compliance (7), Sharing (21), Security and access control (6),
+  SharePoint Advanced Management (37), Version history (16)
+- **Teams**: Security, compliance, and privacy (39); Industries and government guidance (39,
+  includes Teams for Healthcare and Teams for Government)
+- **Microsoft 365 Enterprise**: Data Residency (42)
+- **Microsoft Fabric**: Governance (55, includes Purview in Fabric)
+- **Power Platform admin**: Security (100, includes DLP policies)
+
+## Tier 4: Identity, device and cloud controls auditors ask about
+
+- **Entra ID Governance** (190): access reviews, entitlement management, lifecycle workflows
+- **Entra Conditional Access** (83)
+- **Intune**: Compliance and Conditional Access (28); wider "Secure devices and data" (173)
+- **Defender for Cloud Apps** (206): app discovery, app governance, session controls
+- **Azure Policy** (84)
+- **Defender for Cloud**: Posture management (74 of 466), incl. regulatory compliance dashboard
+
+## Industry-specific, not compliance docs (optional)
+
+- **Microsoft for Healthcare** (`/industry/healthcare/`, 123): Dynamics/Power Platform
+  solutions, Fabric healthcare data, Teams integration, reference architectures
+
+## Out of scope unless security operations are added
+
+Defender XDR (357), Defender for Office 365 (194); the rest of the hub (Dynamics apps,
+developer tools, Windows, Surface, etc.).

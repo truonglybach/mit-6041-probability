@@ -20,3 +20,10 @@ The default virtual environment for this repo is **AIstudies**, at `~/AIstudies`
 See `README.md`: no client or work data, no copies of MIT problem sets or
 solutions, and converted web pages go to Google Drive, never into git (this repo
 is public).
+
+## Compliance docs project
+
+Converting Microsoft Learn docs to markdown for a compliance knowledge base. The plan,
+priorities (US healthcare first, then US financial services) and the tiered list of doc
+sets are in `notes/compliance-docs-roadmap.md`. Read it before picking the next batch, and
+update its "Done" table after each run.
