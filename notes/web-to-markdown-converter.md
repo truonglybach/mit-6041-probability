@@ -98,6 +98,7 @@ a person (or a model) to look at it, and then only at the blocks the report name
 | Microsoft Purview docs: "Data security solutions" (converter 0.1.3) | 623 | 615 pass, 8 warnings (symbols outside math, links that are broken in the source, and links the link check miscounted, all verified present by hand); 1 real bug fixed: a backslash before `\|` in a table cell split the row |
 | Microsoft Purview docs: "Data compliance solutions" (converter 0.1.3) | 298 | 298 pass, no warnings; 2 pages hit a dropped connection and passed on retry; no converter changes needed |
 | Microsoft Purview docs: "Troubleshooting" (a separate docset under /troubleshoot/microsoft-365/purview, converter 0.1.3) | 57 | 57 pass, no warnings; low text-coverage scores on short pages come from page chrome (feedback widgets), not lost content |
+| Microsoft Compliance site: US healthcare offerings + service assurance (converter 0.1.3) | 80 | 80 pass, no warnings; text the QA check reported missing is in tables (audit-report cells split by `<br>`), verified by hand |
 | MIT OCW 6.041SC | not yet | blocked by the cloud environment's network settings |
 
 ## Where things live

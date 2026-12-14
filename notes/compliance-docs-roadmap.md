@@ -23,6 +23,7 @@ that industry.
 |---|---|
 | Microsoft Purview: every section of its table of contents | 1,366 |
 | Purview troubleshooting (`/troubleshoot/microsoft-365/purview/`) | 57 |
+| US healthcare batch 1: HIPAA/HITECH, HITRUST, FDA 21 CFR Part 11, GxP, NIST CSF, SOC 2, ISO 27001, offerings overview, and all of service assurance (72) | 80 |
 
 ## Tier 1: Compliance and privacy itself
 
