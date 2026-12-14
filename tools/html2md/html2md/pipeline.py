@@ -12,7 +12,7 @@ from .convert import restore, tidy, to_markdown
 from .extract import assign_block_ids, extract
 from .model import Issue, Profile, Result
 from .protect import (
-    Registry, protect_code, protect_embeds, protect_footnotes, protect_forced, protect_math,
+    Registry, protect_callouts, protect_code, protect_embeds, protect_footnotes, protect_forced, protect_math,
     protect_misc, protect_supsub, protect_tables, protect_text_delimiters, tidy_images_and_figures,
 )
 from .verify import page_checks, verify, words
@@ -52,6 +52,7 @@ def _convert_once(html: str, base_url: str | None, profile: Profile, forced: set
     protect_embeds(soup, main, reg)
     tidy_images_and_figures(soup, main)
     protect_misc(soup, main, reg)
+    protect_callouts(soup, main)
     table_stats = protect_tables(soup, main, reg)
     protect_supsub(soup, main, reg)
 

@@ -31,8 +31,8 @@ RAW_ATTRS = {
     "start", "reversed", "span", "datetime", "cite", "abbr", "lang", "dir",
 }
 
-BLOCKY_IN_CELL = ["p", "ul", "ol", "pre", "dl", "blockquote", "div", "h1", "h2", "h3",
-                  "h4", "h5", "h6", "br", "table", "hr"]
+BLOCKY_IN_CELL = ["ul", "ol", "pre", "dl", "blockquote", "h1", "h2", "h3",
+                  "h4", "h5", "h6", "table", "hr"]
 
 MATH_IMG_SRC = re.compile(r"codecogs|latex\.php|mathtex|/math/render|chart\.apis\.google\.com.*cht=tx|"
                           r"wikimedia\.org/api/rest_v1/media/math", re.I)
@@ -46,6 +46,12 @@ CODE_LANGS_NOISE = {"sourceCode", "highlight", "code", "hljs", "notranslate", "p
 DELIM_BLOCK = re.compile(r"\$\$(.+?)\$\$|\\\[(.+?)\\\]", re.S)
 DELIM_INLINE = re.compile(r"\\\((.+?)\\\)", re.S)
 DELIM_DOLLAR = re.compile(r"(?<![\\$\w])\$(?!\s)([^$\n]+?)(?<!\s)\$(?![\w$])")
+
+# class word -> GitHub alert type
+CALLOUT_KINDS = {
+    "note": "NOTE", "info": "NOTE", "tip": "TIP", "hint": "TIP", "important": "IMPORTANT",
+    "warning": "WARNING", "caution": "CAUTION", "danger": "CAUTION", "error": "CAUTION",
+}
 
 FOOTNOTE_HREF = re.compile(r"^#(fn|footnote|note|endnote|cite_note)[-:_]?\w*", re.I)
 BACKLINK_TEXT = {"↩", "↩︎", "^", "↑", "back", "return"}
@@ -497,6 +503,10 @@ def protect_tables(soup: BeautifulSoup, main: Tag, reg: Registry) -> dict[str, i
             reasons.append("several header rows")
         if any(c.find(BLOCKY_IN_CELL) for c in cells):
             reasons.append("block content in a cell")
+        # Paragraphs and divs in a cell are fine if they hold only inline content:
+        # they become <br>-separated lines. Anything deeper is block content.
+        if any(d.find(["p", "div"]) for c in cells for d in c.find_all(["p", "div"])):
+            reasons.append("nested blocks in a cell")
         if any(reg.fragments[t].block for c in cells for t in re.findall(TOKEN_RE, c.get_text())):
             reasons.append("display math or code in a cell")
         widths = _effective_widths(table)
@@ -513,6 +523,7 @@ def protect_tables(soup: BeautifulSoup, main: Tag, reg: Registry) -> dict[str, i
 
         stats["simple"] += 1
         for c in cells:
+            _flatten_cell(soup, c, reg)
             for s in list(c.find_all(string=True)):
                 if "|" in s:
                     s.replace_with(NavigableString(str(s).replace("|", "\\|")))
@@ -525,6 +536,57 @@ def protect_tables(soup: BeautifulSoup, main: Tag, reg: Registry) -> dict[str, i
             table.insert_before(p)
             cap.decompose()
     return stats
+
+
+def _flatten_cell(soup: BeautifulSoup, cell: Tag, reg: Registry) -> None:
+    """Make a cell one line: paragraphs and <br> become an inline <br> (GFM tables allow it)."""
+    def br_tok() -> str:
+        return reg.add("raw", block=False, markdown="<br>", inline="<br>", html="<br/>",
+                       detail="br in table cell")
+
+    blocks = cell.find_all(["p", "div"], recursive=False)
+    for i, b in enumerate(blocks):
+        if i:
+            b.insert_before(NavigableString(br_tok()))
+        b.unwrap()
+    for br in cell.find_all("br"):
+        br.replace_with(NavigableString(br_tok()))
+
+
+def protect_callouts(soup: BeautifulSoup, main: Tag) -> None:
+    """Note/tip/warning boxes become blockquotes, with GitHub alert syntax where it fits."""
+    for el in main.find_all(["div", "aside", "section", "blockquote"]):
+        if el.decomposed or el.parent is None:
+            continue
+        classes = [c.lower() for c in el.get("class") or []]
+        kind = next((c for c in classes if c in CALLOUT_KINDS), None)
+        generic = any(c in ("alert", "admonition", "callout", "markdown-alert", "notice") for c in classes) \
+            or el.get("role") == "note"
+        if not kind and not generic:
+            continue
+        # The title: an element with "title" in its class, or a first paragraph that is just a label.
+        title_el = el.find(class_=re.compile("title", re.I))
+        first = el.find(["p", "div", "span", "strong"])
+        if title_el is None and first is not None and first.get_text(strip=True).lower().rstrip(":") in CALLOUT_KINDS:
+            title_el = first
+        title = title_el.get_text(" ", strip=True).rstrip(":") if title_el is not None else ""
+        if title_el is not None:
+            title_el.decompose()
+        label = (kind or title.lower() or "note")
+        quote = soup.new_tag("blockquote")
+        head = soup.new_tag("p")
+        alert = CALLOUT_KINDS.get(label)
+        if alert and (not title or title.lower() == label):
+            head.string = f"[!{alert}]"
+        else:
+            strong = soup.new_tag("strong")
+            strong.string = title or label.capitalize()
+            head.append(strong)
+        quote.append(head)
+        quote.extend(list(el.contents))
+        if el.get("data-h2m-id"):
+            quote["data-h2m-id"] = el["data-h2m-id"]
+        el.replace_with(quote)
 
 
 def protect_supsub(soup: BeautifulSoup, main: Tag, reg: Registry) -> None:

@@ -270,3 +270,48 @@ def test_cleaning_that_removes_link_targets_is_flagged():
                 '<div class="sidebar"><p id="n1">The note text.</p></div>')
     r = convert_html(html)
     assert "cleaning" in checks(r)
+
+
+# ---------------------------------------------------------------- doc-site patterns (found on Microsoft Learn)
+
+def test_callouts_become_alert_blockquotes():
+    r = convert_html(page('<div class="IMPORTANT"><p>Important</p><p>Back up first.</p></div>'
+                          '<div class="admonition warning"><p class="admonition-title">Warning</p>'
+                          "<p>Hot surface.</p></div>"
+                          '<div class="alert"><p class="alert-title">Heads up</p><p>Custom title.</p></div>'))
+    md = r.markdown
+    assert "> [!IMPORTANT]\n>\n> Back up first." in md
+    assert "> [!WARNING]\n>\n> Hot surface." in md
+    assert "> **Heads up**\n>\n> Custom title." in md
+    assert "\nImportant\n" not in md
+
+
+def test_feedback_widgets_and_empty_menus_removed():
+    html = page('<details><summary title="More actions"> </summary><div><hr></div></details>'
+                "<h1>Title</h1><p>Body text.</p>"
+                '<section id="site-user-feedback-footer"><h2>Feedback</h2><p>Was this page helpful?</p></section>'
+                "<details><summary>Show more</summary><p>Hidden detail.</p></details>")
+    md = convert_html(html).markdown
+    assert "Feedback" not in md and "helpful" not in md and "More actions" not in md
+    assert "Hidden detail." in md  # a details block with real content stays
+
+
+def test_line_breaks_in_cells_keep_markdown_table():
+    r = convert_html(page("<table><tr><th>Role</th><th>Groups</th></tr>"
+                          "<tr><td>Admin</td><td>One<br><br>Two</td></tr>"
+                          "<tr><td>Reader</td><td><p>Three</p><p>Four</p></td></tr></table>"))
+    assert "| Admin | One<br><br>Two |" in r.markdown
+    assert "| Reader | Three<br>Four |" in r.markdown
+    assert r.status != "flagged"
+
+
+def test_learn_profile_strips_page_chrome():
+    from html2md.profiles import profile_for
+    html = ("<html><body><main id='main'><div data-main-column>"
+            "<div id='article-header'><a href='/'>Breadcrumb</a></div>"
+            "<h1>Topic</h1><p>" + "Real body text. " * 20 + "</p>"
+            "<div id='article-metadata-footer'>Last updated on 2026-05-15</div>"
+            "</div></main></body></html>")
+    url = "https://learn.microsoft.com/en-us/purview/topic"
+    md = convert_html(html, base_url=url, profile=profile_for(url)).markdown
+    assert md.startswith("# Topic") and "Breadcrumb" not in md and "Last updated" not in md

@@ -16,7 +16,19 @@ from urllib.parse import urlparse
 
 from .model import Profile
 
-PROFILES: dict[str, Profile] = {}
+PROFILES: dict[str, Profile] = {
+    # Microsoft Learn (docs for Purview, Azure, Microsoft 365, ...)
+    "learn.microsoft.com": Profile(
+        main_selector="[data-main-column]",
+        remove_selectors=[
+            "#article-header",  # breadcrumbs and the page-actions bar
+            "#article-metadata-footer",  # "Last updated" and contributors
+            "#site-user-feedback-footer",  # "Was this page helpful?"
+            "#ms--inline-notifications",
+            ".content-header-controls",
+        ],
+    ),
+}
 
 
 def profile_for(url: str | None) -> Profile:

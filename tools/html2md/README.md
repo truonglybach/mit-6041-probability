@@ -21,7 +21,8 @@ converter version, so unchanged pages are skipped on the next run.
    `render` extra and a Playwright browser).
 2. **Extract** the main content: `main`/`article`/common content ids, the
    largest one wins; navigation, headers, footers, sidebars, cookie banners,
-   hidden elements and scripts are removed. Links become absolute.
+   feedback widgets, empty menus, hidden elements and scripts are removed.
+   Links become absolute.
 3. **Detect and protect** the fragile parts, converting each straight from the
    HTML and leaving a placeholder token:
 
@@ -36,6 +37,8 @@ converter version, so unchanged pages are skipped on the next run.
    | Data tables with merged cells, nested tables, block content in cells, uneven rows | `rowspan`/`colspan`, etc. | raw HTML (trimmed attributes) |
    | Layout tables | Readability's data-table rules | unwrapped to plain blocks |
    | Footnotes | `role=doc-noteref`, `#fn…` links in `sup` | `[^n]` plus definitions |
+   | Line breaks or paragraphs in simple table cells | `br`, `p` in `td` | `<br>` inside the markdown table |
+   | Callouts | class `note`/`tip`/`important`/`warning`/`caution`, `.admonition`, `.alert`, `role=note` | `> [!NOTE]`-style blockquote (GitHub alert syntax) |
    | `dl`, `details`, `sup`, `sub` | tag | raw HTML |
    | `abbr[title]`, embeds, figures | tag | `text (title)`, `[Embedded …](src)`, image plus italic caption |
 
@@ -54,6 +57,9 @@ converter version, so unchanged pages are skipped on the next run.
    page is converted again (up to 3 attempts).
 
 ## Site profiles
+
+Included: Microsoft Learn (`learn.microsoft.com`), tested on the first 19
+pages of the Microsoft Purview docs.
 
 When the generic rules pick the wrong content, add the site to
 `html2md/profiles.py` (main-content selector, extra selectors to remove,

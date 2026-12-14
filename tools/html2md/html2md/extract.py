@@ -48,7 +48,8 @@ LOCAL_DROP = [
 JUNK_WORD = re.compile(
     r"^(cookie\S*|consent|gdpr|breadcrumbs?|skip-?links?|skip-to-content|share|sharing|"
     r"social(-\S+)?|newsletter|subscribe|advert\S*|ads?|ad-\S+|promo\S*|sidebar|"
-    r"related(-\S+)?|edit-?link|print-?link|site-header|site-footer)$",
+    r"related(-\S+)?|edit-?link|print-?link|site-header|site-footer|"
+    r"\S*feedback\S*|\S*rating\S*|was-?this-?helpful\S*)$",
     re.I,
 )
 HIDDEN_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)
@@ -199,6 +200,15 @@ def _local_clean(main: Tag) -> None:
 
     for el in main.find_all("svg"):
         if not in_math(el):
+            el.decompose()
+
+    # Menus and toggles that are empty once their buttons are gone.
+    for el in main.find_all("details"):
+        if el.decomposed:
+            continue
+        body = [c for c in el.children if getattr(c, "name", None) != "summary"]
+        if not any((c.get_text(strip=True) if hasattr(c, "get_text") else str(c).strip()) for c in body) \
+                and el.find(["img", "table"]) is None:
             el.decompose()
 
 
