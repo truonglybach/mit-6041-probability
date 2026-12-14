@@ -17,6 +17,9 @@ other doc sets, so skip pages already converted when running one.
 Within each focus, work through the tiers in order and take the subsections that matter to
 that industry.
 
+Run order after Tier 4 (chosen 2026-12-14): Microsoft for Healthcare, then Defender XDR and
+Defender for Office 365, then US financial services.
+
 ## Done
 
 | Doc set | Pages |
@@ -29,6 +32,7 @@ that industry.
 | Tier 4A, identity and device access controls: Entra ID Governance (190, including a few linked pages on app provisioning, MFA and agent identities), Entra Conditional Access (83), Intune compliance and Conditional Access (28) | 301 |
 | Tier 4B, cloud app and cloud resource controls: Defender for Cloud Apps (168; the 38 REST API reference pages were left out), Azure Policy (84, including 2 linked pages on Storage minimum TLS and WAF policy), Defender for Cloud posture management (74) | 325 |
 | Tier 4C, Intune "Secure devices and data" (the rest of the section after the 28 Compliance and Conditional Access pages done in Tier 4A): endpoint security policies and settings references, security baselines, Defender for Endpoint integration, mobile threat defense partners, Microsoft Tunnel, LAPS, Endpoint Privilege Management, certificates and Cloud PKI | 145 |
+| Microsoft for Healthcare (`/industry/healthcare/`): Dynamics 365 and Power Platform solutions, Fabric healthcare data solutions, Teams integration, compliance and security overviews, reference architectures | 123 |
 
 ## Tier 1: Compliance and privacy itself
 
@@ -92,7 +96,11 @@ Microsoft Compliance site (`/compliance/`):
 - **Microsoft for Healthcare** (`/industry/healthcare/`, 123): Dynamics/Power Platform
   solutions, Fabric healthcare data, Teams integration, reference architectures
 
-## Out of scope unless security operations are added
+## Security operations (added 2026-12-14)
 
-Defender XDR (357), Defender for Office 365 (194); the rest of the hub (Dynamics apps,
-developer tools, Windows, Surface, etc.).
+- **Defender XDR** (357)
+- **Defender for Office 365** (194)
+
+## Out of scope
+
+The rest of the hub (Dynamics apps, developer tools, Windows, Surface, etc.).
