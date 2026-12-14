@@ -84,10 +84,11 @@ a person (or a model) to look at it, and then only at the blocks the report name
 
 | Source | Pages | Result |
 |---|---|---|
-| Synthetic pages with MathJax 2/3, KaTeX and MathML markup | test suite | 47 tests pass |
+| Synthetic pages with MathJax 2/3, KaTeX and MathML markup | test suite | 48 tests pass |
 | Microsoft Purview docs: "Learn about", "What's new", "Get started" | 19 | 18 pass, 1 warning (a broken link in the source) |
 | Microsoft Purview docs: "Shared capabilities", "AI", "DSPM" | 121 | 120 pass, 1 warning (a broken link in the source), after fixing hidden tabs and `<placeholder>` text |
 | Final audit of all 140 Purview pages (converter 0.1.1) | 140 | 22 lost headings on 16 pages found and restored; code blocks 53/53, tables 145/145, images 357/357 |
+| Microsoft Purview docs: "Data governance solutions" (converter 0.1.2) | 305 | 298 pass, 7 warnings (all faults in Microsoft's pages, or genuinely short pages); 1 false flag fixed: tables inside callouts weren't counted |
 | MIT OCW 6.041SC | not yet | blocked by the cloud environment's network settings |
 
 ## Where things live

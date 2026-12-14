@@ -36,7 +36,7 @@ NOT_CONTENT = re.compile(
 )
 MIN_WORDS = 80
 
-TABLE_SEP = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
+TABLE_SEP = re.compile(r"^[\s>]*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
 
 
 def words(text: str) -> Counter:

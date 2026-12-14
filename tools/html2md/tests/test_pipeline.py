@@ -311,6 +311,14 @@ def test_headings_named_like_furniture_are_kept():
     assert "helpful" not in md
 
 
+def test_table_inside_callout_is_counted():
+    r = convert_html(page('<div class="IMPORTANT"><p>Important</p><p>Compare:</p>'
+                          "<table><tr><th>Query</th><th>Behavior</th></tr>"
+                          "<tr><td>a b</td><td>a OR b</td></tr></table></div>"))
+    assert "> | a b | a OR b |" in r.markdown
+    assert "counts" not in checks(r)
+
+
 def test_line_breaks_in_cells_keep_markdown_table():
     r = convert_html(page("<table><tr><th>Role</th><th>Groups</th></tr>"
                           "<tr><td>Admin</td><td>One<br><br>Two</td></tr>"
