@@ -24,6 +24,7 @@ that industry.
 | Microsoft Purview: every section of its table of contents | 1,366 |
 | Purview troubleshooting (`/troubleshoot/microsoft-365/purview/`) | 57 |
 | US healthcare batch 1: HIPAA/HITECH, HITRUST, FDA 21 CFR Part 11, GxP, NIST CSF, SOC 2, ISO 27001, offerings overview, and all of service assurance (72) | 80 |
+| Tier 2, AI governance: Microsoft 365 Copilot hub (135), Microsoft Agent 365 (126), and 16 pages in other doc sets that its table of contents links to (Foundry, Defender XDR, Entra, Microsoft 365 admin, Purview, service descriptions); code samples and SDK references left out | 277 |
 
 ## Tier 1: Compliance and privacy itself
 

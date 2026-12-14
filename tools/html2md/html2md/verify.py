@@ -26,7 +26,8 @@ FENCE = re.compile(r"^[ \t>]*(`{3,}|~{3,})")
 MD_IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 MD_LINK = re.compile(r"(?<!!)\[(?:[^\[\]]|!\[[^\]]*\])*\]\([^)]*\)|<https?://[^>\s]+>|<mailto:[^>\s]+>")
 MD_LINK_TARGET = re.compile(r"(?<!!)\]\(([^)\s]+)")
-HEADING = re.compile(r"^(?:[ \t]*>[ \t]?)*[ \t]{0,3}(#{1,6})[ \t]+\S")
+# A heading may sit in a blockquote or a list item ("- ### Title" on hub pages).
+HEADING = re.compile(r"^(?:[ \t]*>[ \t]?)*[ \t]{0,3}(?:(?:[-*+]|\d{1,9}[.)])[ \t]+)?(#{1,6})[ \t]+\S")
 # Pages a server sends instead of the content: bot checks, logins, errors.
 NOT_CONTENT = re.compile(
     r"client challenge|just a moment|attention required|access denied|are you a robot|"
@@ -43,8 +44,8 @@ def words(text: str) -> Counter:
     return Counter(re.findall(r"[^\W_]+", text.lower()))
 
 
-def mask_code(md: str) -> str:
-    """Blank out fenced code and inline code, keeping line structure."""
+def mask_code(md: str, inline: bool = True) -> str:
+    """Blank out fenced code and (unless inline=False) inline code, keeping line structure."""
     out, fence = [], None
     for ln in md.split("\n"):
         m = FENCE.match(ln)
@@ -57,7 +58,7 @@ def mask_code(md: str) -> str:
             fence = m.group(1)
             out.append("")
             continue
-        out.append(re.sub(r"(`+)(?:(?!\1).)+?\1", " ", ln))
+        out.append(re.sub(r"(`+)(?:(?!\1).)+?\1", " ", ln) if inline else ln)
     return "\n".join(out)
 
 
@@ -177,7 +178,10 @@ def verify(*, reg: Registry, soup_main: Tag, pre_md: str, final_md: str, masked_
     # 7. Structure.
     src_levels = [int(h.name[1]) for h in soup_main.find_all(re.compile(r"^h[1-6]$"))
                   if h.get_text(strip=True)]
-    md_levels = [len(m.group(1)) for ln in prose.split("\n") if (m := HEADING.match(ln))]
+    # Count headings with inline code kept: a heading made only of code, such as
+    # "## `cleanup blueprint`", would otherwise look empty and go uncounted.
+    md_levels = [len(m.group(1)) for ln in mask_code(masked_md, inline=False).split("\n")
+                 if (m := HEADING.match(ln))]
     if len(src_levels) != len(md_levels):
         issues.append(Issue("structure", "error",
                             f"headings: {len(src_levels)} in HTML, {len(md_levels)} in markdown"))

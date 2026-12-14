@@ -377,3 +377,18 @@ def test_zero_width_space_is_noise_not_math():
 def test_word_count_includes_code():
     r = convert_html(page("<h1>Sites</h1><pre><code>" + "\n".join(f"*.site{i}.com" for i in range(200)) + "</code></pre>"))
     assert "page" not in checks(r, "warning")
+
+
+def test_headings_made_of_inline_code_are_counted():
+    r = convert_html(page("<h1>CLI reference</h1><p>Intro text for the command.</p>"
+                          "<h2><code>cleanup blueprint</code></h2><p>Removes a blueprint.</p>"
+                          "<h3><code>blueprint</code> options</h3><p>Options follow.</p>"))
+    assert "## `cleanup blueprint`" in r.markdown
+    assert "structure" not in checks(r) and "structure" not in checks(r, "warning")
+
+
+def test_headings_inside_list_items_are_counted():
+    r = convert_html(page("<h1>Hub</h1><p>Links to related services for admins.</p>"
+                          "<ul><li><h3><a href='/a'>Work IQ</a></h3><p>Context for agents.</p></li>"
+                          "<li><h3><a href='/b'>Plugins hub</a></h3><p>Find plugins.</p></li></ul>"))
+    assert "structure" not in checks(r)
