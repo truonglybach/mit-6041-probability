@@ -18,7 +18,7 @@ python -m html2md URL [URL ...]     # writes data/web/<slug>/{source.html,page.m
 
 For a page already saved to disk: `python -m html2md page.html --base-url URL`.
 Pages unchanged since the last run are skipped (`--force` to redo them).
-`data/` is gitignored: converted course pages stay local, never committed.
+`data/` is gitignored: converted pages are never committed (this repo is public).
 
 ## Read the verdict
 
@@ -37,6 +37,22 @@ front matter and `report.json`:
 | `math` (invisible characters) or `latex` "mathjax3 without source" | Math exists only as rendered output; no TeX or MathML in the HTML | Don't use `--render` on this site (rendering discards the TeX source); look for the page's PDF or LaTeX source instead |
 | `latex` (unbalanced braces etc.) | The site's own TeX is malformed | Usually leave it; tell the user which expression |
 | Text in `$...$` not picked up as math | Site writes inline math with single dollars | `--dollar-math` (off by default because of prices) |
+
+## Save the results to Google Drive
+
+The container is temporary, so converted pages are kept in the user's Google
+Drive, not in git. Use the Google Drive connector:
+
+1. Find the folder `web-to-markdown` in My Drive (search by title); create it if
+   it's missing. Inside it, create one subfolder per batch, named
+   `<site> - <topic> (<YYYY-MM-DD>)`.
+2. Upload each `page.md` as `<slug>.md` (`text/markdown`, conversion to Google
+   Docs turned off).
+3. Bundle every `source.html` and `report.json` into one
+   `<topic>_sources-and-reports.tar.gz` and upload that too, so a better
+   converter can redo the batch later.
+4. Upload by file reference (`sha256:<hash>:<absolute path>`), never by pasting
+   content: the files don't need to pass through the conversation.
 
 ## When to read the page yourself
 

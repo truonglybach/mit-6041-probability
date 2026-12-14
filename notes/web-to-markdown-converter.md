@@ -1,0 +1,98 @@
+# Saving web pages as markdown: the html2md converter
+
+*Built with Claude (Claude Code), December 2026. The design decisions are mine
+from our discussion; Claude wrote the code and tests. Everything here describes
+`tools/html2md/` and the `web-to-markdown` skill in `.claude/skills/`.*
+
+## Why this exists
+
+I save course pages and documentation as markdown so an LLM can work with them.
+I started to wonder whether keeping the original HTML would be better. The answer:
+
+- **Markdown is the better format to give a model.** Served HTML is often 5 to
+  20 times larger than its content (menus, scripts, styling, tracking), which
+  costs context and adds noise to search and chunking.
+- **But markdown conversion silently breaks some things**, and the HTML is the
+  only place they survive:
+  - **Math.** MathJax and KaTeX pages flatten into nonsense like
+    `P(A∣B)=P(B)P(A∩B)` unless the converter pulls out the original TeX, which
+    the HTML still contains. This matters most for a probability course.
+  - **Complex tables** (merged cells, lists in cells), footnotes, definition
+    lists, callout boxes.
+- **So: keep both.** The original HTML is archived as the source of truth, and
+  the markdown is what the model reads. If the converter improves, the whole
+  archive can be converted again.
+
+## How it works
+
+The goal was to spend no LLM calls on conversion. Every step is a fixed rule:
+
+1. **Fetch** the page as served.
+2. **Keep only the main content.** Drop navigation, headers, footers, cookie
+   banners, feedback widgets and scripts.
+3. **Detect the fragile parts with CSS selectors** and convert them straight from
+   the HTML. Each kind of content has exactly one action:
+   - math → `$...$` from the TeX source
+   - code → a fenced block with its language
+   - complex tables → kept as HTML
+   - footnotes → `[^1]`
+   - callouts → `> [!NOTE]`
+4. **Convert the rest** with a standard HTML-to-markdown library, then put the
+   protected parts back.
+5. **Check the result against the HTML.** This includes:
+   - nothing protected went missing
+   - image, link, table and footnote counts match
+   - 98% of the page's words are present
+   - no signs of flattened math
+   - every TeX expression is well formed
+   - headings match
+   - the page isn't a bot-check or error page
+6. **Fall back to raw HTML** for any block that fails a check, and convert again.
+   HTML inside markdown is always valid, so the model is never needed to rescue
+   anything.
+
+Each page ends up as `pass`, `warnings` or `flagged`. Only a `flagged` page needs
+a person (or a model) to look at it, and then only at the blocks the report names.
+
+## What testing taught me
+
+- **Passing the checks doesn't mean the output is good.** The checks compare the
+  markdown against the HTML the converter *chose to keep*. On Microsoft Learn,
+  every page passed while still including "Was this page helpful?" boxes and
+  empty menus. Reading real output is what found those, and they became new rules.
+- **Real pages find bugs that hand-made examples don't.** Pandoc puts footnotes
+  in an `<aside>`, which the cleanup step deleted as a sidebar. That led to a new
+  check: if cleanup removes the target of an in-page link, the page is flagged.
+- **The checks also caught mistakes in the converter itself** (a placeholder
+  reused across a table cell) and in the source (a malformed link written into
+  one of Microsoft's own pages).
+- **Comparing against an independent conversion is a good audit.** On two pages
+  of the Purview docs, the text matched Microsoft's own markdown export word for
+  word, and ours kept a "See also" section that theirs dropped.
+
+## Test runs
+
+| Source | Pages | Result |
+|---|---|---|
+| Synthetic pages with MathJax 2/3, KaTeX and MathML markup | test suite | 42 tests pass |
+| Microsoft Purview docs: "Learn about", "What's new", "Get started" | 19 | 18 pass, 1 warning (a broken link in the source) |
+| MIT OCW 6.041SC | not yet | blocked by the cloud environment's network settings |
+
+## Where things live
+
+- **Code and skill:** this repo (`tools/html2md/`, `.claude/skills/web-to-markdown/`).
+- **Converted pages:** Google Drive, `web-to-markdown/`, one folder per batch. Each
+  folder holds the `.md` pages plus a `.tar.gz` with the original HTML and the
+  check reports. They are kept out of git because this repo is public and the
+  content belongs to its publishers (OCW is CC BY-NC-SA).
+
+## Usage
+
+```bash
+pip install -e tools/html2md
+python -m html2md URL [URL ...]          # writes data/web/<slug>/
+cd tools/html2md && python -m pytest -q  # tests
+```
+
+Ask Claude to "save this page as markdown" and the skill runs the converter,
+reads the verdict, and uploads the result to Drive.
