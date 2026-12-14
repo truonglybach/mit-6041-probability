@@ -311,6 +311,14 @@ def test_headings_named_like_furniture_are_kept():
     assert "helpful" not in md
 
 
+def test_backslash_before_pipe_keeps_table_cell():
+    r = convert_html(page("<table><tr><th>A</th><th>B</th></tr>"
+                          "<tr><td>code</td><td><code>&lt;MDEP\\|EXO&gt;</code></td></tr>"
+                          "<tr><td>plain</td><td>left \\| right</td></tr></table>"))
+    assert "| code | `<MDEP\\|EXO>` |" in r.markdown
+    assert "| plain | left \\\\\\| right |" in r.markdown
+
+
 def test_table_inside_callout_is_counted():
     r = convert_html(page('<div class="IMPORTANT"><p>Important</p><p>Compare:</p>'
                           "<table><tr><th>Query</th><th>Behavior</th></tr>"

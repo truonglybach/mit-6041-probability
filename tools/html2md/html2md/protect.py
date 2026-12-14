@@ -526,7 +526,7 @@ def protect_tables(soup: BeautifulSoup, main: Tag, reg: Registry) -> dict[str, i
             _flatten_cell(soup, c, reg)
             for s in list(c.find_all(string=True)):
                 if "|" in s:
-                    s.replace_with(NavigableString(str(s).replace("|", "\\|")))
+                    s.replace_with(NavigableString(_escape_cell_pipes(str(s), s.find_parent("code") is not None)))
         cap = table.find("caption")
         if cap is not None:
             p = soup.new_tag("p")
@@ -536,6 +536,20 @@ def protect_tables(soup: BeautifulSoup, main: Tag, reg: Registry) -> dict[str, i
             table.insert_before(p)
             cap.decompose()
     return stats
+
+
+def _escape_cell_pipes(text: str, in_code: bool) -> str:
+    """Escape | so GFM doesn't split the cell, even when a backslash already precedes it.
+
+    GFM reads a backslash pair as one escape, so a literal "\\|" escaped naively becomes
+    "\\\\|", which ends the cell. Outside code each such backslash is doubled as well.
+    Inside a code span GFM can't spell a backslash before a pipe at all; there the
+    backslash is a markdown escape that leaked into the page (Microsoft Learn has
+    "<A \\| B>"), so the escaped pipe alone shows what the author meant.
+    """
+    if in_code:
+        return re.sub(r"\\*\|", r"\\|", text)
+    return re.sub(r"(\\*)\|", lambda m: m.group(1) * 2 + "\\|", text)
 
 
 def _flatten_cell(soup: BeautifulSoup, cell: Tag, reg: Registry) -> None:
