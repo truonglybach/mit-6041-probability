@@ -13,7 +13,13 @@ INLINE_IMAGE_PARENTS = [
     "h4", "h5", "h6", "div", "figure", "dd", "dt", "blockquote", "caption", "label",
 ]
 
-_converter = MarkdownConverter(
+class _Converter(MarkdownConverter):
+    def escape(self, text, parent_tags):
+        # Text like "<upn>" would read as an HTML tag and vanish when rendered.
+        return re.sub(r"<(?=[A-Za-z/!?])", r"\\<", super().escape(text, parent_tags))
+
+
+_converter = _Converter(
     heading_style=ATX,
     bullets="-",
     newline_style=BACKSLASH,

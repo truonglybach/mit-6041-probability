@@ -18,6 +18,7 @@ from .protect import (
 from .verify import page_checks, verify, words
 
 MAX_ATTEMPTS = 3
+NOISE_CHARS = re.compile("[\\u200b\\u2060\\ufeff]")  # zero-width space, word joiner, BOM
 
 
 def collapse_whitespace(main: Tag) -> None:
@@ -26,7 +27,7 @@ def collapse_whitespace(main: Tag) -> None:
     for s in list(main.find_all(string=True)):
         if s.find_parent(["pre", "code", "textarea"]):
             continue
-        new = re.sub(r"\s+", " ", str(s))
+        new = re.sub(r"\s+", " ", NOISE_CHARS.sub("", str(s)))
         if new != str(s):
             s.replace_with(NavigableString(new))
 
@@ -68,7 +69,7 @@ def _convert_once(html: str, base_url: str | None, profile: Profile, forced: set
     issues = verify(reg=reg, soup_main=main, pre_md=pre_md, final_md=final_md, masked_md=masked_md,
                     source_words=source_words, block_words=block_words,
                     footnotes=len(footnote_defs), table_stats=table_stats)
-    issues += page_checks(title, final_md, sum(source_words.values()))
+    issues += page_checks(title, final_md, sum(words(final_md).values()))
     if lost_targets:
         issues.append(Issue("cleaning", "error",
                             f"cleaning removed the target of {len(lost_targets)} in-page link(s), "

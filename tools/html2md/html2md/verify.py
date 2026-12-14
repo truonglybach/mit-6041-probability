@@ -16,9 +16,11 @@ from .protect import TOKEN_RE, Registry
 COVERAGE_MIN = 0.98  # whole page
 BLOCK_COVERAGE_MIN = 0.90  # one block, used to decide fallbacks
 
-ZERO_WIDTH = re.compile("[​‌‍⁠⁡⁢⁣⁤﻿]")
+# Invisible operators that only MathML output produces (function application,
+# invisible times, separator, plus). Zero-width spaces are stripped as noise.
+ZERO_WIDTH = re.compile("[\u2061\u2062\u2063\u2064]")
 MATH_SYMBOLS = re.compile("[∣∩∪∑∏∫≤≥∈∉⊂⊆⊃⊇∞⇒⇔≠≈≡±×÷√∂∇∀∃∅∧∨¬]")
-TAG = re.compile(r"</?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?/?>")
+TAG = re.compile(r"(?<!\\)</?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?/?>")
 ENTITY = re.compile(r"&(?:[a-zA-Z]{2,8}|#\d+|#x[0-9a-fA-F]+);")
 FENCE = re.compile(r"^[ \t>]*(`{3,}|~{3,})")
 MD_IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")

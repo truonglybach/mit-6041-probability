@@ -315,3 +315,34 @@ def test_learn_profile_strips_page_chrome():
     url = "https://learn.microsoft.com/en-us/purview/topic"
     md = convert_html(html, base_url=url, profile=profile_for(url)).markdown
     assert md.startswith("# Topic") and "Breadcrumb" not in md and "Last updated" not in md
+
+
+def test_hidden_tab_panels_are_kept_and_labelled():
+    html = page('<div class="tabGroup"><ul role="tablist">'
+                '<li><a role="tab" href="#p1" aria-controls="p1">Windows</a></li>'
+                '<li><a role="tab" href="#p2" aria-controls="p2">macOS</a></li></ul>'
+                '<section id="p1" role="tabpanel"><p>Run setup.exe.</p></section>'
+                '<section id="p2" role="tabpanel" hidden="hidden" aria-hidden="true"><p>Run setup.pkg.</p></section></div>')
+    r = convert_html(html)
+    md = r.markdown
+    assert "**Tab: Windows**\n\nRun setup.exe." in md
+    assert "**Tab: macOS**\n\nRun setup.pkg." in md
+    assert "cleaning" not in checks(r)
+
+
+def test_angle_bracket_placeholders_are_escaped():
+    r = convert_html(page("<p>Run Get-User -Identity &lt;upn&gt; for &lt;duration&gt; days.</p>"
+                          "<pre><code>Get-User &lt;upn&gt;</code></pre>"))
+    assert "Get-User -Identity \\<upn> for \\<duration> days." in r.markdown
+    assert "```\nGet-User <upn>\n```" in r.markdown  # code stays literal
+    assert "leftovers" not in checks(r)
+
+
+def test_zero_width_space_is_noise_not_math():
+    r = convert_html(page("<p>Risk level​ is set.</p>"))
+    assert "​" not in r.markdown and "math" not in checks(r)
+
+
+def test_word_count_includes_code():
+    r = convert_html(page("<h1>Sites</h1><pre><code>" + "\n".join(f"*.site{i}.com" for i in range(200)) + "</code></pre>"))
+    assert "page" not in checks(r, "warning")

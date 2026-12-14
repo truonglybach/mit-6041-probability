@@ -40,6 +40,8 @@ converter version, so unchanged pages are skipped on the next run.
    | Footnotes | `role=doc-noteref`, `#fn…` links in `sup` | `[^n]` plus definitions |
    | Line breaks or paragraphs in simple table cells | `br`, `p` in `td` | `<br>` inside the markdown table |
    | Callouts | class `note`/`tip`/`important`/`warning`/`caution`, `.admonition`, `.alert`, `role=note` | `> [!NOTE]`-style blockquote (GitHub alert syntax) |
+   | Tabs | `[role=tabpanel]` (hidden panels included), labels from `[role=tab]` | every panel, each headed `**Tab: name**` |
+   | `<placeholder>` text | `<` before a letter in prose | `\<placeholder>`, so renderers don't hide it |
    | `dl`, `details`, `sup`, `sub` | tag | raw HTML |
    | `abbr[title]`, embeds, figures | tag | `text (title)`, `[Embedded …](src)`, image plus italic caption |
 
@@ -59,8 +61,8 @@ converter version, so unchanged pages are skipped on the next run.
 
 ## Site profiles
 
-Included: Microsoft Learn (`learn.microsoft.com`), tested on the first 19
-pages of the Microsoft Purview docs.
+Included: Microsoft Learn (`learn.microsoft.com`), tested on 140 pages of the
+Microsoft Purview docs (Get started, Shared capabilities, AI, DSPM).
 
 When the generic rules pick the wrong content, add the site to
 `html2md/profiles.py` (main-content selector, extra selectors to remove,

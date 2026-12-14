@@ -169,7 +169,32 @@ def _is_footnotes(el: Tag) -> bool:
     return el.select_one(FOOTNOTE_CONTAINER) is not None
 
 
+def _unfold_tabs(main: Tag) -> None:
+    """Tabbed content: every panel but the first is hidden. Keep all panels,
+    label each with its tab's name, and drop the tab bar."""
+    panels = main.select("[role=tabpanel]")
+    for panel in panels:
+        for attr in ("hidden", "aria-hidden"):
+            if panel.has_attr(attr):
+                del panel[attr]
+        pid = panel.get("id")
+        tab = None
+        if pid:
+            tab = main.find(attrs={"role": "tab", "aria-controls": pid}) or main.find("a", href=f"#{pid}")
+        if tab is None and panel.get("aria-labelledby"):
+            tab = main.find(id=panel["aria-labelledby"])
+        label = tab.get_text(" ", strip=True) if tab is not None else ""
+        if label:
+            p = BeautifulSoup("<p><strong></strong></p>", "html.parser").p
+            p.strong.string = f"Tab: {label}"
+            panel.insert(0, p)
+    if panels:
+        for tl in main.select("[role=tablist]"):
+            tl.decompose()
+
+
 def _local_clean(main: Tag) -> None:
+    _unfold_tabs(main)
     for sel in LOCAL_DROP:
         for el in main.select(sel):
             if el.decomposed or el is main or in_math(el):

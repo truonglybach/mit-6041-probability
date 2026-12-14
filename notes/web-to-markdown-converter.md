@@ -66,6 +66,9 @@ a person (or a model) to look at it, and then only at the blocks the report name
 - **The checks also caught mistakes in the converter itself** (a placeholder
   reused across a table cell) and in the source (a malformed link written into
   one of Microsoft's own pages).
+- **Hidden doesn't always mean furniture.** Learn hides every tab but the first
+  with `hidden`, so cleanup threw away the other tabs. The over-cleaning check
+  caught it on the first page that had tabs.
 - **Comparing against an independent conversion is a good audit.** On two pages
   of the Purview docs, the text matched Microsoft's own markdown export word for
   word, and ours kept a "See also" section that theirs dropped.
@@ -76,6 +79,7 @@ a person (or a model) to look at it, and then only at the blocks the report name
 |---|---|---|
 | Synthetic pages with MathJax 2/3, KaTeX and MathML markup | test suite | 42 tests pass |
 | Microsoft Purview docs: "Learn about", "What's new", "Get started" | 19 | 18 pass, 1 warning (a broken link in the source) |
+| Microsoft Purview docs: "Shared capabilities", "AI", "DSPM" | 121 | 120 pass, 1 warning (a broken link in the source), after fixing hidden tabs and `<placeholder>` text |
 | MIT OCW 6.041SC | not yet | blocked by the cloud environment's network settings |
 
 ## Where things live
