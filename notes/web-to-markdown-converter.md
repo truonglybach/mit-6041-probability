@@ -105,6 +105,7 @@ a person (or a model) to look at it, and then only at the blocks the report name
 | Tier 4B: Defender for Cloud Apps, Azure Policy, Defender for Cloud posture management (converter 0.1.4) | 325 | 324 pass, 1 warning: a link-count gap on the Azure Policy built-in packages page, from the GitHub "Edit" link the converter removes on purpose; one URL redirected to a page already in the batch, so it was converted once; QA drift 0, and every word QA flagged is present (the large CIS, STIG and guest-configuration baseline tables split text across cells); no converter changes needed |
 | Tier 4C: Intune "Secure devices and data" (converter 0.1.4) | 145 | 137 pass, 8 warnings: each a small link-count gap or "relative link" leftover caused by broken markdown links that appear as literal text in Microsoft's own HTML (e.g. `[text](/ https:/...)`), which the converter keeps verbatim; QA drift 0, and every word QA flagged is present; no converter changes needed |
 | Microsoft for Healthcare (converter 0.1.4) | 123 | all 123 pass; QA drift 0, and every word QA flagged is present; no converter changes needed |
+| Defender XDR + Defender for Office 365 (converter 0.1.4) | 544 | 545 URLs, 544 unique pages (one redirect); 543 pass, 2 warnings (a "1×1" math false positive; a literal markdown link in Microsoft's HTML); QA drift 0, every flagged word present apart from the "Feedback in this article" chrome; no converter changes needed |
 | MIT OCW 6.041SC | not yet | blocked by the cloud environment's network settings |
 
 ## Where things live
