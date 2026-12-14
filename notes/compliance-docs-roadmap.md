@@ -28,6 +28,7 @@ that industry.
 | Tier 3, where Purview policies are enforced: Exchange Online security and compliance + mail flow rules (39), SharePoint/OneDrive compliance, sharing, access control, Advanced Management and version history (89), Teams security, compliance and privacy (39) + healthcare and US government guidance (9), Microsoft 365 Data Residency (42), Fabric governance (55), Power Platform security (101); Teams education, retail, frontline and nonprofit pages left out | 374 |
 | Tier 4A, identity and device access controls: Entra ID Governance (190, including a few linked pages on app provisioning, MFA and agent identities), Entra Conditional Access (83), Intune compliance and Conditional Access (28) | 301 |
 | Tier 4B, cloud app and cloud resource controls: Defender for Cloud Apps (168; the 38 REST API reference pages were left out), Azure Policy (84, including 2 linked pages on Storage minimum TLS and WAF policy), Defender for Cloud posture management (74) | 325 |
+| Tier 4C, Intune "Secure devices and data" (the rest of the section after the 28 Compliance and Conditional Access pages done in Tier 4A): endpoint security policies and settings references, security baselines, Defender for Endpoint integration, mobile threat defense partners, Microsoft Tunnel, LAPS, Endpoint Privilege Management, certificates and Cloud PKI | 145 |
 
 ## Tier 1: Compliance and privacy itself
 
