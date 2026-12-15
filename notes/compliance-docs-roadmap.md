@@ -35,6 +35,7 @@ Defender for Office 365, then US financial services.
 | Microsoft for Healthcare (`/industry/healthcare/`): Dynamics 365 and Power Platform solutions, Fabric healthcare data solutions, Teams integration, compliance and security overviews, reference architectures | 123 |
 | Security operations: Defender XDR (351 new; 6 of its 357 TOC pages were already converted) and Defender for Office 365 (194); one XDR URL redirected to a page already in the batch | 544 |
 | US financial services: regulatory offerings (7: 23 NYCRR Part 500, FFIEC, GLBA, SEC 17a-4/18a-6/FINRA 4511/CFTC 1.31 on one page, SOX, PCI DSS, KY3P) and Microsoft for Financial Services (`/industry/financial-services/`, 30: cloud platform, compliance, guidance, reference architectures) | 37 |
+| Tier 1 remainder (US and global): US Government offerings (CJIS, DFARS, DoD IL2/IL5, EAR, FedRAMP, FIPS 140-2, IRS 1075, ITAR, NIST 800-171, Section 508; 11), global offerings (CIS, CSA STAR, CyberGRX, ISO 22301/27017/27018/27701/42001, SOC 1/3, WCAG; 11), FERPA (1), `/compliance/us-government/` (3), Priva (11). Still open in Tier 1: GDPR (31), regional offerings, DORA, ANZ, all deferred as non-US | 37 |
 
 ## Tier 1: Compliance and privacy itself
 

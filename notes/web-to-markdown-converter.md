@@ -107,6 +107,7 @@ a person (or a model) to look at it, and then only at the blocks the report name
 | Microsoft for Healthcare (converter 0.1.4) | 123 | all 123 pass; QA drift 0, and every word QA flagged is present; no converter changes needed |
 | Defender XDR + Defender for Office 365 (converter 0.1.4) | 544 | 545 URLs, 544 unique pages (one redirect); 543 pass, 2 warnings (a "1×1" math false positive; a literal markdown link in Microsoft's HTML); QA drift 0, every flagged word present apart from the "Feedback in this article" chrome; no converter changes needed |
 | US financial services: regulatory offerings + Microsoft for Financial Services (converter 0.1.4) | 37 | all 37 pass; QA drift 0, every flagged word present apart from page chrome (Ask Learn, reading mode, sign-in notice, feedback); no converter changes needed |
+| Tier 1 remainder: US government, global offerings, FERPA, Priva (converter 0.1.4) | 37 | all 37 pass; QA drift 0, every flagged word present apart from page chrome; no converter changes needed |
 | MIT OCW 6.041SC | not yet | blocked by the cloud environment's network settings |
 
 ## Where things live
