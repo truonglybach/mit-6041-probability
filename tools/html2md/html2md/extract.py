@@ -254,6 +254,15 @@ def _local_clean(main: Tag) -> None:
         if not in_math(el):
             el.decompose()
 
+    # A heading that holds only an image (an authoring slip, e.g. "## ![shot](...)")
+    # is not a heading: keep the image as a paragraph so it doesn't break lists.
+    for el in main.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]):
+        if el.decomposed or in_math(el) or el.get_text(strip=True):
+            continue
+        if el.find("img") is not None and el.find(["math", "script"]) is None:
+            el.name = "p"
+            el.attrs.pop("id", None)
+
     # Menus and toggles that are empty once their buttons are gone.
     for el in main.find_all("details"):
         if el.decomposed:

@@ -108,6 +108,7 @@ a person (or a model) to look at it, and then only at the blocks the report name
 | Defender XDR + Defender for Office 365 (converter 0.1.4) | 544 | 545 URLs, 544 unique pages (one redirect); 543 pass, 2 warnings (a "1×1" math false positive; a literal markdown link in Microsoft's HTML); QA drift 0, every flagged word present apart from the "Feedback in this article" chrome; no converter changes needed |
 | US financial services: regulatory offerings + Microsoft for Financial Services (converter 0.1.4) | 37 | all 37 pass; QA drift 0, every flagged word present apart from page chrome (Ask Learn, reading mode, sign-in notice, feedback); no converter changes needed |
 | Tier 1 remainder: US government, global offerings, FERPA, Priva (converter 0.1.4) | 37 | all 37 pass; QA drift 0, every flagged word present apart from page chrome; no converter changes needed |
+| Microsoft Sentinel (converter 0.1.5) | 396 | 398 URLs, 396 unique pages (two redirects). On 0.1.4, 3 pages were flagged because Microsoft's HTML has image-only `<h2>` headings that broke lists; 0.1.5 turns an image-only heading into a paragraph (earlier batches have none, so nothing to redo). Rerun: 392 pass, 4 warnings (2 math false positives from ≥ and ×; 2 link-count warnings, all content links present, the missing ones are "Edit on GitHub" chrome); QA drift 0 |
 | MIT OCW 6.041SC | not yet | blocked by the cloud environment's network settings |
 
 ## Where things live

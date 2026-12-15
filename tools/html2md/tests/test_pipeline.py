@@ -387,6 +387,17 @@ def test_headings_made_of_inline_code_are_counted():
     assert "structure" not in checks(r) and "structure" not in checks(r, "warning")
 
 
+def test_image_only_heading_becomes_paragraph():
+    r = convert_html(page("<h1>Search jobs</h1><p>How to start a search job in the portal.</p>"
+                          "<ol><li><p>Open the search page.</p>"
+                          "<h2 id='section'><a href='/a.png'><img src='/a.png' alt='Search page'></a></h2></li>"
+                          "<li><p>Select Start.</p></li></ol>"
+                          "<h2>Related content</h2><p>More links.</p>"))
+    assert "## [![Search page]" not in r.markdown
+    assert "![Search page](" in r.markdown
+    assert "structure" not in checks(r)
+
+
 def test_headings_inside_list_items_are_counted():
     r = convert_html(page("<h1>Hub</h1><p>Links to related services for admins.</p>"
                           "<ul><li><h3><a href='/a'>Work IQ</a></h3><p>Context for agents.</p></li>"
