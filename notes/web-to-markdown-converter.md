@@ -113,6 +113,7 @@ a person (or a model) to look at it, and then only at the blocks the report name
 | Microsoft Defender for Identity (converter 0.1.6) | 82 | 82 URLs, no redirects. 82 pass, 0 warnings; QA drift 0; the only text QA reports missing is from complex tables kept as HTML, checked intact |
 | Microsoft Defender for Cloud, remaining sections (converter 0.1.6) | 388 | 393 URLs; redirects merge 5 of them (one onto a Tier 4B page, set aside). 389 pass + 3 warnings before dedupe. The 3 warnings are link counts: links whose text is the URL become `<https://...>` autolinks, which the link counter doesn't count; links checked present. Low QA kept scores are short video-episode pages. QA drift 0 |
 | Defender Vulnerability Management + Defender for Cloud Apps API reference (converter 0.1.6) | 76 | 77 URLs, 77 pass, 0 warnings; one redirected onto a page converted earlier and was set aside. Low QA kept scores (0.45-0.6) are short API pages where Learn chrome outweighs the content; content checked intact. QA drift 0 |
+| Compliance non-US: GDPR, regional offerings, ANZ, DORA (converter 0.1.6) | 121 | 121 URLs, no redirects. 119 pass + 2 warnings: two ANZ PSPF pages contain Microsoft's own unrendered markdown links in the page text (`[...](pspf-insider-risk.md#...)`), kept as written. QA drift 0; the lowest kept score (DORA + Entra, 0.12) is one large table kept as HTML, with content counts matching the source |
 | MIT OCW 6.041SC | not yet | blocked by the cloud environment's network settings |
 
 ## Where things live
