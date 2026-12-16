@@ -202,6 +202,14 @@ def test_status_code_in_api_doc_is_not_an_error_page():
     assert "page" not in checks(r)
 
 
+def test_error_words_in_long_article_title_are_not_an_error_page():
+    html = ("<html><head><title>Troubleshoot resource access denied in Privileged Identity "
+            "Management - Microsoft Entra ID</title></head><body><h1>Troubleshoot access</h1>"
+            "<p>" + "Assign the role to the service principal. " * 20 + "</p></body></html>")
+    r = convert_html(html)
+    assert "page" not in checks(r, "error")
+
+
 def test_short_page_gets_warning_only():
     r = convert_html(page("<p>Short but real.</p>"))
     assert r.status == "warnings" and "page" in checks(r, "warning")

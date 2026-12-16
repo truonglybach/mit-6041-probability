@@ -5,7 +5,7 @@ fragile parts -> markdownify the rest -> put the protected parts back -> check
 the result against the HTML -> keep failing blocks as raw HTML. No LLM calls.
 """
 
-__version__ = "0.1.6"
+__version__ = "0.1.7"
 
 from .model import Profile, Result  # noqa: E402
 from .pipeline import convert_html  # noqa: E402

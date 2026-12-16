@@ -42,6 +42,7 @@ Defender for Office 365, then US financial services.
 | Security operations: Microsoft Defender for Cloud, remaining sections (388 pages from 393 TOC URLs; 4 redirect to pages in the batch, 1 (update-regulatory-compliance-packages) to a Tier 4B page). Deploy and configure, workload protection, DevOps, investigation and response, integrations, and References kept | 388 |
 | Security operations: Microsoft Defender Vulnerability Management (the whole TOC, 38) and the 38 Defender for Cloud Apps REST API reference pages left out of Tier 4B (77 URLs; `working-with-cloud-discovery-data` redirects to a Tier 4B page and was set aside) | 76 |
 | Tier 1 non-US (deferred items): GDPR (31), 30 non-US regional offerings from `/compliance/regulatory/` (EU, UK, Germany, France incl. HDS, Netherlands incl. NEN-7510, Spain, Switzerland, Nordics, Poland, Belgium, Canada, Japan, Singapore, India, Australia, New Zealand, Argentina, Russia), ANZ (`/compliance/anz/`, 57: PSPF Purview guide, Essential Eight, ASD blueprints, NZISM) and DORA (3). Tier 1 is now complete | 121 |
+| Tier 5A: Entra Privileged Identity Management (45), ID Protection (27), monitoring and health (82) | 153 |
 
 ## Tier 1: Compliance and privacy itself
 
@@ -104,7 +105,7 @@ Microsoft Compliance site (`/compliance/`):
 
 Sized 2026-12-16 from each doc set's table of contents. Counts are pages not yet converted.
 
-- **5A. Entra identity: privileged access, risk and logs** (154)
+- **5A. Entra identity: privileged access, risk and logs** (154). **Done 2026-12-16** (153 pages; one URL redirects to a page in the same set)
   - Privileged Identity Management (45; `/entra/id-governance/privileged-identity-management/`,
     a separate table of contents from the Entra ID Governance set done in Tier 4A)
   - ID Protection (27): risk policies, risky users and sign-ins
@@ -122,6 +123,9 @@ Sized 2026-12-16 from each doc set's table of contents. Counts are pages not yet
   monitoring, including connected medical devices
 
 Total: 736 pages, or 642 without the earlier benchmark versions and the Key Vault SDK quickstarts.
+
+Decided 2026-12-16: skip the 94 optional pages. 5B leaves out the earlier benchmark versions
+(143 pages to do) and 5C leaves out the 45 Key Vault SDK quickstarts and tutorials (148 to do).
 
 ## Industry-specific, not compliance docs (optional)
 

@@ -202,8 +202,11 @@ def page_checks(title: str, text: str, n_words: int) -> list:
     issues = []
     # An error or bot-check page says so in its title or opening lines. Look no further:
     # API docs list "404 Not Found" as a response code further down a short page.
-    head = f"{title}\n{text[:500]}"
-    m = NOT_CONTENT.search(head)
+    # In the title, only a short one counts ("Access Denied", "Page not found | Site"):
+    # a long title such as "Troubleshoot resource access denied in PIM" is a real article.
+    name = re.split(r"\s+[-|\u2013\u2014]\s+", title.strip(), maxsplit=1)[0]
+    m = NOT_CONTENT.search(title) if len(name.split()) <= 6 else None
+    m = m or NOT_CONTENT.search(text[:500])
     if m and n_words < 400:
         issues.append(Issue("page", "error",
                             f"looks like a '{m.group(0)}' page, not the content; try --render or "
