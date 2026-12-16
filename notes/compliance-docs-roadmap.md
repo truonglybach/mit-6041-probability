@@ -37,6 +37,7 @@ Defender for Office 365, then US financial services.
 | US financial services: regulatory offerings (7: 23 NYCRR Part 500, FFIEC, GLBA, SEC 17a-4/18a-6/FINRA 4511/CFTC 1.31 on one page, SOX, PCI DSS, KY3P) and Microsoft for Financial Services (`/industry/financial-services/`, 30: cloud platform, compliance, guidance, reference architectures) | 37 |
 | Tier 1 remainder (US and global): US Government offerings (CJIS, DFARS, DoD IL2/IL5, EAR, FedRAMP, FIPS 140-2, IRS 1075, ITAR, NIST 800-171, Section 508; 11), global offerings (CIS, CSA STAR, CyberGRX, ISO 22301/27017/27018/27701/42001, SOC 1/3, WCAG; 11), FERPA (1), `/compliance/us-government/` (3), Priva (11). Still open in Tier 1: GDPR (31), regional offerings, DORA, ANZ, all deferred as non-US | 37 |
 | Security operations: Microsoft Sentinel (396 pages from 398 TOC URLs; two redirected to pages already in the batch). Partner/ISV "Build and publish solutions" pages left out; Azure Storage Blob connector pages and the Reference section (ASIM included) kept | 396 |
+| Security operations: Microsoft Defender for Endpoint (576 pages from 577 TOC URLs; contact-support redirects to a Defender XDR page already converted). Links to other products in the TOC left out; API reference (136 pages) kept | 576 |
 
 ## Tier 1: Compliance and privacy itself
 
@@ -107,6 +108,7 @@ Microsoft Compliance site (`/compliance/`):
 - **Defender XDR** (357)
 - **Defender for Office 365** (194)
 - **Microsoft Sentinel** (396; partner/ISV publishing pages left out)
+- **Microsoft Defender for Endpoint** (576; API reference kept)
 
 ## Out of scope
 
