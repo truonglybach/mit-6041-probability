@@ -30,7 +30,7 @@ Defender for Office 365, then US financial services.
 | Tier 2, AI governance: Microsoft 365 Copilot hub (135), Microsoft Agent 365 (126), and 16 pages in other doc sets that its table of contents links to (Foundry, Defender XDR, Entra, Microsoft 365 admin, Purview, service descriptions); code samples and SDK references left out | 277 |
 | Tier 3, where Purview policies are enforced: Exchange Online security and compliance + mail flow rules (39), SharePoint/OneDrive compliance, sharing, access control, Advanced Management and version history (89), Teams security, compliance and privacy (39) + healthcare and US government guidance (9), Microsoft 365 Data Residency (42), Fabric governance (55), Power Platform security (101); Teams education, retail, frontline and nonprofit pages left out | 374 |
 | Tier 4A, identity and device access controls: Entra ID Governance (190, including a few linked pages on app provisioning, MFA and agent identities), Entra Conditional Access (83), Intune compliance and Conditional Access (28) | 301 |
-| Tier 4B, cloud app and cloud resource controls: Defender for Cloud Apps (168; the 38 REST API reference pages were left out), Azure Policy (84, including 2 linked pages on Storage minimum TLS and WAF policy), Defender for Cloud posture management (74) | 325 |
+| Tier 4B, cloud app and cloud resource controls: Defender for Cloud Apps (168; the 38 REST API reference pages were left out here and done later, see Security operations), Azure Policy (84, including 2 linked pages on Storage minimum TLS and WAF policy), Defender for Cloud posture management (74) | 325 |
 | Tier 4C, Intune "Secure devices and data" (the rest of the section after the 28 Compliance and Conditional Access pages done in Tier 4A): endpoint security policies and settings references, security baselines, Defender for Endpoint integration, mobile threat defense partners, Microsoft Tunnel, LAPS, Endpoint Privilege Management, certificates and Cloud PKI | 145 |
 | Microsoft for Healthcare (`/industry/healthcare/`): Dynamics 365 and Power Platform solutions, Fabric healthcare data solutions, Teams integration, compliance and security overviews, reference architectures | 123 |
 | Security operations: Defender XDR (351 new; 6 of its 357 TOC pages were already converted) and Defender for Office 365 (194); one XDR URL redirected to a page already in the batch | 544 |
@@ -40,6 +40,7 @@ Defender for Office 365, then US financial services.
 | Security operations: Microsoft Defender for Endpoint (576 pages from 577 TOC URLs; contact-support redirects to a Defender XDR page already converted). Links to other products in the TOC left out; API reference (136 pages) kept | 576 |
 | Security operations: Microsoft Defender for Identity (the whole TOC, 82 pages; all under `/defender-for-identity/`) | 82 |
 | Security operations: Microsoft Defender for Cloud, remaining sections (388 pages from 393 TOC URLs; 4 redirect to pages in the batch, 1 (update-regulatory-compliance-packages) to a Tier 4B page). Deploy and configure, workload protection, DevOps, investigation and response, integrations, and References kept | 388 |
+| Security operations: Microsoft Defender Vulnerability Management (the whole TOC, 38) and the 38 Defender for Cloud Apps REST API reference pages left out of Tier 4B (77 URLs; `working-with-cloud-discovery-data` redirects to a Tier 4B page and was set aside) | 76 |
 
 ## Tier 1: Compliance and privacy itself
 
@@ -113,6 +114,7 @@ Microsoft Compliance site (`/compliance/`):
 - **Microsoft Defender for Endpoint** (576; API reference kept)
 - **Microsoft Defender for Identity** (82)
 - **Microsoft Defender for Cloud**, remaining sections (388)
+- **Microsoft Defender Vulnerability Management** (38) + **Defender for Cloud Apps** REST API reference (38)
 
 ## Out of scope
 
