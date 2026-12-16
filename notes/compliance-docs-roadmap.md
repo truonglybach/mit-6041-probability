@@ -39,6 +39,7 @@ Defender for Office 365, then US financial services.
 | Security operations: Microsoft Sentinel (396 pages from 398 TOC URLs; two redirected to pages already in the batch). Partner/ISV "Build and publish solutions" pages left out; Azure Storage Blob connector pages and the Reference section (ASIM included) kept | 396 |
 | Security operations: Microsoft Defender for Endpoint (576 pages from 577 TOC URLs; contact-support redirects to a Defender XDR page already converted). Links to other products in the TOC left out; API reference (136 pages) kept | 576 |
 | Security operations: Microsoft Defender for Identity (the whole TOC, 82 pages; all under `/defender-for-identity/`) | 82 |
+| Security operations: Microsoft Defender for Cloud, remaining sections (388 pages from 393 TOC URLs; 4 redirect to pages in the batch, 1 (update-regulatory-compliance-packages) to a Tier 4B page). Deploy and configure, workload protection, DevOps, investigation and response, integrations, and References kept | 388 |
 
 ## Tier 1: Compliance and privacy itself
 
@@ -95,7 +96,7 @@ Microsoft Compliance site (`/compliance/`):
 - **Intune**: Compliance and Conditional Access (28); wider "Secure devices and data" (173)
 - **Defender for Cloud Apps** (206): app discovery, app governance, session controls
 - **Azure Policy** (84)
-- **Defender for Cloud**: Posture management (74 of 466), incl. regulatory compliance dashboard
+- **Defender for Cloud**: Posture management (74 of 466; the other sections were done later, see Security operations), incl. regulatory compliance dashboard
 
 ## Industry-specific, not compliance docs (optional)
 
@@ -111,6 +112,7 @@ Microsoft Compliance site (`/compliance/`):
 - **Microsoft Sentinel** (396; partner/ISV publishing pages left out)
 - **Microsoft Defender for Endpoint** (576; API reference kept)
 - **Microsoft Defender for Identity** (82)
+- **Microsoft Defender for Cloud**, remaining sections (388)
 
 ## Out of scope
 
