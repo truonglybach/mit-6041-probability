@@ -38,6 +38,7 @@ Defender for Office 365, then US financial services.
 | Tier 1 remainder (US and global): US Government offerings (CJIS, DFARS, DoD IL2/IL5, EAR, FedRAMP, FIPS 140-2, IRS 1075, ITAR, NIST 800-171, Section 508; 11), global offerings (CIS, CSA STAR, CyberGRX, ISO 22301/27017/27018/27701/42001, SOC 1/3, WCAG; 11), FERPA (1), `/compliance/us-government/` (3), Priva (11). Still open in Tier 1: GDPR (31), regional offerings, DORA, ANZ, all deferred as non-US | 37 |
 | Security operations: Microsoft Sentinel (396 pages from 398 TOC URLs; two redirected to pages already in the batch). Partner/ISV "Build and publish solutions" pages left out; Azure Storage Blob connector pages and the Reference section (ASIM included) kept | 396 |
 | Security operations: Microsoft Defender for Endpoint (576 pages from 577 TOC URLs; contact-support redirects to a Defender XDR page already converted). Links to other products in the TOC left out; API reference (136 pages) kept | 576 |
+| Security operations: Microsoft Defender for Identity (the whole TOC, 82 pages; all under `/defender-for-identity/`) | 82 |
 
 ## Tier 1: Compliance and privacy itself
 
@@ -109,6 +110,7 @@ Microsoft Compliance site (`/compliance/`):
 - **Defender for Office 365** (194)
 - **Microsoft Sentinel** (396; partner/ISV publishing pages left out)
 - **Microsoft Defender for Endpoint** (576; API reference kept)
+- **Microsoft Defender for Identity** (82)
 
 ## Out of scope
 
