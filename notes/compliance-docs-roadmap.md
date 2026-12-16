@@ -100,6 +100,29 @@ Microsoft Compliance site (`/compliance/`):
 - **Azure Policy** (84)
 - **Defender for Cloud**: Posture management (74 of 466; the other sections were done later, see Security operations), incl. regulatory compliance dashboard
 
+## Tier 5: Further controls auditors ask about (added 2026-12-16)
+
+Sized 2026-12-16 from each doc set's table of contents. Counts are pages not yet converted.
+
+- **5A. Entra identity: privileged access, risk and logs** (154)
+  - Privileged Identity Management (45; `/entra/id-governance/privileged-identity-management/`,
+    a separate table of contents from the Entra ID Governance set done in Tier 4A)
+  - ID Protection (27): risk policies, risky users and sign-ins
+  - Monitoring and health (82): audit and sign-in logs, log retention, diagnostic settings,
+    workbooks
+- **5B. Microsoft cloud security benchmark** (`/security/benchmark/azure/`, 192): MCSB v2
+  controls (15), Azure security baselines per service (126), earlier benchmark versions (49).
+  The controls map to NIST, PCI DSS and CIS; the earlier versions could be skipped (143 without them)
+- **5C. Key management** (193): Azure Key Vault (138 across its general, keys, secrets and
+  certificates tables of contents; 45 are SDK quickstarts and tutorials that could be skipped)
+  and Managed HSM (55)
+- **5D. Microsoft Security Exposure Management** (`/security-exposure-management/`, 55): attack
+  surface, exposure insights, critical asset management, initiatives
+- **5E. Defender for IoT** (`/azure/defender-for-iot/organizations/`, 142): OT and IoT network
+  monitoring, including connected medical devices
+
+Total: 736 pages, or 642 without the earlier benchmark versions and the Key Vault SDK quickstarts.
+
 ## Industry-specific, not compliance docs (optional)
 
 - **Microsoft for Healthcare** (`/industry/healthcare/`, 123): Dynamics/Power Platform
