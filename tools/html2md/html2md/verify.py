@@ -200,7 +200,9 @@ def page_checks(title: str, text: str, n_words: int) -> list:
     from .model import Issue
 
     issues = []
-    head = f"{title}\n{text[:2000]}"
+    # An error or bot-check page says so in its title or opening lines. Look no further:
+    # API docs list "404 Not Found" as a response code further down a short page.
+    head = f"{title}\n{text[:500]}"
     m = NOT_CONTENT.search(head)
     if m and n_words < 400:
         issues.append(Issue("page", "error",

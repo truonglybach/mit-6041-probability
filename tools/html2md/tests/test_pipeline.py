@@ -188,6 +188,20 @@ def test_bot_challenge_page_is_flagged():
     assert r.status == "flagged" and "page" in checks(r)
 
 
+def test_error_page_in_title_is_flagged():
+    html = ("<html><head><title>404 Not Found</title></head><body>"
+            "<h1>Not Found</h1><p>The requested URL was not found on this server.</p></body></html>")
+    r = convert_html(html)
+    assert r.status == "flagged" and "page" in checks(r)
+
+
+def test_status_code_in_api_doc_is_not_an_error_page():
+    body = ("<h1>Get machine by ID API</h1>" + "<p>" + "Retrieves a device by its ID. " * 40 + "</p>"
+            "<h2>Response</h2><p>If the device exists - 200 OK. If not found - 404 Not Found.</p>")
+    r = convert_html(page(body))
+    assert "page" not in checks(r)
+
+
 def test_short_page_gets_warning_only():
     r = convert_html(page("<p>Short but real.</p>"))
     assert r.status == "warnings" and "page" in checks(r, "warning")
