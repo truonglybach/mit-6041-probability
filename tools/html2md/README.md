@@ -59,6 +59,30 @@ converter version, so unchanged pages are skipped on the next run.
 7. **Fall back**: blocks named by a failed check are kept as raw HTML and the
    page is converted again (up to 3 attempts).
 
+## Optimized layer (`html2md.optimize`)
+
+A second pass over converted Microsoft Learn pages. It writes enriched pages,
+heading-based chunks and corpus files. It uses fixed rules and makes no LLM calls,
+and the same input always gives byte-identical output.
+
+```bash
+python -m html2md.optimize --batches batches.json --out OUT \
+    [--previous OLD/report.json] [--only KEY ...]
+```
+
+`batches.json` lists the batches (key, name, tier, and the folders of converted
+pages and HTML). The module docstring gives the format. The output is:
+
+- `OUT/pages/<key>/<id>.md`
+- `chunks.jsonl`, about 1,000 tokens per chunk with a cap of 1,500
+- `manifest.jsonl`
+- `links.jsonl`
+- `report.json`, with counts, flagged source quirks and checks
+
+`--previous` compares counts with an earlier run and fails when a count jumps
+unexpectedly. `--only` rebuilds some batches, but links still resolve across all
+of them. Tests are in `tests/test_optimize.py`.
+
 ## Site profiles
 
 Included: Microsoft Learn (`learn.microsoft.com`), tested on 140 pages of the

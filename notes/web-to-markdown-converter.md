@@ -117,6 +117,45 @@ a person (or a model) to look at it, and then only at the blocks the report name
 | Tier 5A: Entra PIM, ID Protection, monitoring and health (converter 0.1.7) | 153 | 154 URLs; one (`concept-sign-in-diagnostics-scenarios`) redirects to `howto-use-sign-in-diagnostics` and was skipped as a duplicate. 152 pass; `pim-troubleshoot` was flagged as an "access denied" error page because of its title ("Troubleshoot resource access denied in PIM"). Fixed in 0.1.7: error words in the title count only when the title's name part is 6 words or fewer; rerun passes. QA drift 0 |
 | MIT OCW 6.041SC | not yet | blocked by the cloud environment's network settings |
 
+## The optimized layer (L2)
+
+The converted pages (L1, `page.md`) are faithful copies of the web pages. For Microsoft
+Learn there is a second pass, `html2md.optimize` (package 0.2.0), that makes the pages
+easier for any LLM to retrieve and read. It also uses only fixed rules, with no model calls.
+The design is in `optimized-markdown-plan.md`. In short:
+
+- **Enriched pages:** `pages/<batch key>/<id>.md`, one folder per batch. The front matter
+  gets a doc type, product, breadcrumbs and headings. Links to pages in the corpus become
+  relative (`../<key>/<id>.md`). Tracking parameters are stripped, and check-mark icons
+  become "Yes". Icons with empty alt text are recognized by their file name.
+- **Chunks:** `chunks.jsonl`. Pages are split at headings into chunks of about 1,000
+  tokens (characters / 4), at most 1,500. Code blocks, tables, lists and callouts are never
+  split. Each chunk carries its page, heading path and source URL, and its links stay
+  absolute so a chunk works on its own.
+- **Corpus files:** `manifest.jsonl` (one line per page), `links.jsonl` (every link, and
+  whether it resolved to a local page and anchor) and `report.json` (counts and checks).
+
+First full run (2026-12-17, all 25 batches):
+
+- 5,454 pages and 41,176 chunks. 3 ids appear in two batches; each was kept once, and the
+  report names them.
+- 62 chunks are over the cap because one block can't be split: 34 lists, 24 code blocks,
+  3 table rows and 1 details block. The largest, about 20,000 tokens, is one PowerShell sample
+  script in the Defender for Cloud docs.
+- 52,731 links were made local. Of the 14,615 links with an anchor, 12,223 point to a
+  heading that exists.
+- Tracking parameters removed: 2,098 `wt.mc_id`, 100 `msockid` and 11 `ocid`.
+- 920 icons were replaced. Pages were flagged for source quirks (kept as published):
+  duplicate paragraphs 172, oversized blocks 53, stray HTML 26, unrendered markdown
+  links 20, and 1 bare callout.
+- Two builds from the same input were byte-identical. All checks passed.
+- Three new doc types were added for Learn pages that fit none of the earlier ones:
+  `reference-architecture`, `end-user-help` and `topic-hub`.
+
+Drive's connector rejects uploads over about 7 MB. That's why `chunks.jsonl` and
+`links.jsonl` are stored in Drive as about 6 MB parts (`chunks-part-00` to `-17`,
+`links-part-00` to `-04`). Concatenate them in order to get the whole file back.
+
 ## Where things live
 
 - **Code and skill:** this repo (`tools/html2md/`, `.claude/skills/web-to-markdown/`).
@@ -124,6 +163,8 @@ a person (or a model) to look at it, and then only at the blocks the report name
   folder holds the `.md` pages plus a `.tar.gz` with the original HTML and the
   check reports. They are kept out of git because this repo is public and the
   content belongs to its publishers (OCW is CC BY-NC-SA).
+- **Optimized layer:** Google Drive, `web-to-markdown-optimized/`, with one `pages/`
+  subfolder per batch and the corpus files at the top.
 
 ## Usage
 
